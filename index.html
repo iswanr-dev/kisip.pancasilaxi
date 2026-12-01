@@ -1,0 +1,2953 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PancaLab XI — Media Belajar Interaktif Pendidikan Pancasila | SMA IT Al Ishlah Gorontalo</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            garuda: {
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+            merah: {
+              500: '#ef4444',
+              600: '#dc2626',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Animations & Utility Styling */
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pop-in {
+      animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .pulse-soft {
+      animation: pulseSoft 2.5s infinite;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.7);
+    }
+    /* 3D Flip Card */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand Logo -->
+        <button onclick="navigate('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <!-- Shield Star Icon -->
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 14l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4L12 8z"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-display font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
+              PancaLab <span class="px-1.5 py-0.5 text-xs rounded-md bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 font-bold">XI</span>
+            </div>
+            <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium hidden xs:block">
+              SMA IT Al Ishlah Gorontalo
+            </div>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl">
+          <button onclick="navigate('home')" data-nav="home" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all">Beranda</button>
+          <button onclick="navigate('modules')" data-nav="modules" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all">9 Modul</button>
+          <button onclick="navigate('simulation')" data-nav="simulation" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all">Simulasi</button>
+          <button onclick="navigate('games')" data-nav="games" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all">Arena Game</button>
+          <button onclick="navigate('glossary')" data-nav="glossary" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all">Glosarium</button>
+        </nav>
+
+        <!-- Right Controls: XP Pill, Sound, Theme, Profile -->
+        <div class="flex items-center gap-2">
+          <!-- XP & Level Pill -->
+          <button onclick="openProfileModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors" title="Lihat Profil & Lencana">
+            <span class="text-amber-500 text-base">★</span>
+            <div class="text-left leading-none">
+              <div class="text-xs font-bold text-emerald-800 dark:text-emerald-300"><span id="header-xp">0</span> XP</div>
+              <div class="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium" id="header-level">Lv. 1</div>
+            </div>
+          </button>
+
+          <!-- Sound Toggle -->
+          <button id="sound-toggle-btn" onclick="toggleSound()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors" title="Aktifkan/Matikan Efek Suara" aria-label="Efek Suara">
+            <span id="sound-icon">🔊</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors" title="Ganti Mode Terang/Gelap" aria-label="Ganti Tema">
+            <span id="theme-icon">🌙</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" aria-label="Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-1">
+      <button onclick="navigate('home'); toggleMobileMenu()" data-nav="home" class="nav-btn-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold">🏠 Beranda</button>
+      <button onclick="navigate('modules'); toggleMobileMenu()" data-nav="modules" class="nav-btn-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold">📚 9 Modul Materi</button>
+      <button onclick="navigate('simulation'); toggleMobileMenu()" data-nav="simulation" class="nav-btn-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold">🧭 Simulasi Sikap</button>
+      <button onclick="navigate('games'); toggleMobileMenu()" data-nav="games" class="nav-btn-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold">🎮 Arena Game</button>
+      <button onclick="navigate('glossary'); toggleMobileMenu()" data-nav="glossary" class="nav-btn-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold">📖 Glosarium</button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Dynamic Views Injected Here by JavaScript -->
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <div class="text-center sm:text-left">
+        <strong class="text-slate-700 dark:text-slate-200">PancaLab XI</strong> — Media Belajar Interaktif Pendidikan Pancasila Kelas XI / Fase F (Semester Ganjil 2026/2027)
+        <div class="text-xs mt-0.5">SMA Islam Terpadu Al Ishlah Gorontalo • <em>"Adati Hula-hula'a to Sara'a, Sara'a Hula-hula'a to Kuru'ani"</em></div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="openProfileModal()" class="text-emerald-600 dark:text-emerald-400 hover:underline font-medium">Profil & Progres</button>
+        <span>•</span>
+        <button onclick="openResetConfirmModal()" class="text-rose-500 hover:underline font-medium">Reset Progres</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== CUSTOM MODAL OVERLAY ==================== -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="modal-box" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 pop-in">
+      <!-- Dynamic Modal Content -->
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /*************************************************************************
+     * 1. SOUND ENGINE (Web Audio API - Tanpa File Audio Eksternal)
+     *************************************************************************/
+    const SoundFX = {
+      enabled: true,
+      ctx: null,
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (AudioContext) this.ctx = new AudioContext();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+        } catch (e) { /* Abaikan jika browser memblokir audio */ }
+      },
+      play(type) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          if (type === 'click') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(680, now + 0.06);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            osc.start(now);
+            osc.stop(now + 0.06);
+          } else if (type === 'correct') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.09);
+            osc.frequency.setValueAtTime(783.99, now + 0.18);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+            osc.start(now);
+            osc.stop(now + 0.35);
+          } else if (type === 'wrong') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.linearRampToValueAtTime(160, now + 0.22);
+            gain.gain.setValueAtTime(0.07, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.start(now);
+            osc.stop(now + 0.24);
+          } else if (type === 'levelup') {
+            osc.type = 'sine';
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+              osc.frequency.setValueAtTime(freq, now + i * 0.1);
+            });
+            gain.gain.setValueAtTime(0.11, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+            osc.start(now);
+            osc.stop(now + 0.55);
+          }
+        } catch (e) { /* Abaikan error audio */ }
+      }
+    };
+
+    /*************************************************************************
+     * 2. DATA PEMBELAJARAN LENGKAP (9 MODUL SISTEMATIS)
+     *************************************************************************/
+    const UNIT_META = [
+      {
+        id: 1,
+        title: "Bab 1: Harmonisasi HAM dalam Perspektif Pancasila",
+        subtitle: "Modul 1 – 3 • Memahami hakikat, pelanggaran, dan penegakan HAM",
+        color: "emerald",
+        icon: "⚖️"
+      },
+      {
+        id: 2,
+        title: "Bab 2: Sistem & Dinamika Demokrasi Pancasila",
+        subtitle: "Modul 4 – 6 • Prinsip, sejarah, dan budaya demokrasi berkeadaban",
+        color: "amber",
+        icon: "🏛️"
+      },
+      {
+        id: 3,
+        title: "Bab 3: Sistem Hukum & Peradilan di Indonesia",
+        subtitle: "Modul 7 – 9 • Konsep hukum, lembaga peradilan, dan budaya taat hukum",
+        color: "indigo",
+        icon: "📜"
+      }
+    ];
+
+    const MODULES = [
+      // ==================== MODUL 1 ====================
+      {
+        id: 1,
+        unit: 1,
+        code: "MODUL 1",
+        title: "Konsep dan Substansi HAM dalam Perspektif Pancasila",
+        shortDesc: "Hakikat, ciri, universalitas HAM, nilai Pancasila, UUD 1945 Pasal 28A–28J, serta keseimbangan hak & kewajiban.",
+        duration: "15 Menit",
+        icon: "🕊️",
+        objectives: [
+          "Menjelaskan pengertian, hakikat, dan 4 ciri khusus Hak Asasi Manusia (HAM).",
+          "Menganalisis hubungan antara sila-sila Pancasila dengan jaminan HAM.",
+          "Mengidentifikasi pasal-pasal HAM dalam UUD NRI Tahun 1945 (Pasal 28A–28J).",
+          "Menerapkan keseimbangan antara hak dan kewajiban asasi dalam keseharian."
+        ],
+        sections: [
+          {
+            title: "1. Pengertian, Hakikat & 4 Ciri Khusus HAM",
+            content: "Menurut <strong>UU No. 39 Tahun 1999</strong>, HAM adalah seperangkat hak yang melekat pada hakikat dan keberadaan manusia sebagai makhluk Tuhan Yang Maha Esa dan merupakan anugerah-Nya yang wajib dihormati, dijunjung tinggi, dan dilindungi oleh negara, hukum, pemerintah, dan setiap orang.",
+            cards: [
+              { label: "Hakiki", desc: "Sudah ada sejak manusia lahir sebagai kodrat dari Tuhan, bukan pemberian negara." },
+              { label: "Universal", desc: "Berlaku bagi semua orang tanpa memandang suku, agama, ras, gender, atau status sosial." },
+              { label: "Tidak Dapat Dicabut", desc: "Tidak bisa dihilangkan atau diserahkan kepada pihak lain secara sewenang-wenang." },
+              { label: "Tidak Dapat Dibagi", desc: "Semua orang berhak atas seluruh hak sipil, politik, ekonomi, sosial, dan budaya secara utuh." }
+            ]
+          },
+          {
+            title: "2. HAM dalam Nilai-Nilai Pancasila",
+            content: "Pancasila memandang HAM secara <strong>seimbang</strong>: mengakui kebebasan individu sekaligus menempatkannya dalam tanggung jawab sosial dan ketuhanan.",
+            list: [
+              "<strong>Sila 1 (Ketuhanan YME):</strong> Menjamin hak memeluk agama dan beribadah sesuai keyakinan serta toleransi antarumat beragama.",
+              "<strong>Sila 2 (Kemanusiaan yang Adil dan Beradab):</strong> Menempatkan setiap manusia pada derajat yang sama, bebas dari perbudakan dan diskriminasi.",
+              "<strong>Sila 3 (Persatuan Indonesia):</strong> Menumbuhkan semangat persaudaraan (ukhuwah) dan menempatkan kepentingan bangsa di atas ego pribadi.",
+              "<strong>Sila 4 (Kerakyatan/Musyawarah):</strong> Menjamin kebebasan berpendapat, berorganisasi, dan ikut serta dalam pemerintahan secara demokratis.",
+              "<strong>Sila 5 (Keadilan Sosial):</strong> Menjamin hak milik, kesejahteraan, pendidikan, dan perlindungan bagi kelompok rentan."
+            ]
+          },
+          {
+            title: "3. Jaminan HAM dalam UUD NRI Tahun 1945 (Pasal 28A–28J)",
+            content: "Pasca amandemen UUD 1945, jaminan HAM diperkuat secara komprehensif dalam Bab XA:",
+            table: {
+              headers: ["Pasal", "Substansi Jaminan HAM"],
+              rows: [
+                ["Pasal 28A", "Hak untuk hidup serta mempertahankan hidup dan kehidupannya."],
+                ["Pasal 28B", "Hak berkeluarga dan hak anak atas kelangsungan hidup, tumbuh, dan bebas dari kekerasan."],
+                ["Pasal 28C", "Hak mengembangkan diri melalui pendidikan, IPTEK, seni, dan budaya."],
+                ["Pasal 28D", "Hak atas pengakuan, jaminan, perlindungan, dan kepastian hukum yang adil."],
+                ["Pasal 28E", "Kebebasan memeluk agama, meyakini kepercayaan, berserikat, berkumpul, dan berpendapat."],
+                ["Pasal 28I", "Hak yang tidak dapat dikurangi dalam keadaan apa pun (non-derogable rights): hidup, tidak disiksa, beragama."],
+                ["Pasal 28J", "Kewajiban menghormati HAM orang lain serta tunduk pada pembatasan yang ditetapkan UU."]
+              ]
+            }
+          }
+        ],
+        islamicContext: "Dalam Islam, konsep perlindungan HAM dikenal melalui <strong>Maqashid Syariah</strong> (5 perlindungan pokok): menjaga agama (<em>hifdz ad-din</em>), jiwa (<em>hifdz an-nafs</em>), akal (<em>hifdz al-'aql</em>), keturunan (<em>hifdz an-nasl</em>), dan harta (<em>hifdz al-mal</em>). Prinsip ini sejalan erat dengan Pasal 28A–28J UUD 1945.",
+        caseStudy: {
+          title: "Kebebasan Berpendapat vs Hak Orang Lain di Grup Kelas",
+          story: "Di grup WhatsApp kelas XI, Raka bebas menyampaikan kritik terhadap jadwal piket. Namun, ia menuliskan komentar bernada menghina fisik salah satu temannya dengan alasan 'ini hak saya berpendapat'.",
+          analysis: "Merujuk pada <strong>Pasal 28E ayat (3)</strong>, setiap siswa memang memiliki hak menyampaikan pendapat. Namun, <strong>Pasal 28J ayat (1) & (2)</strong> menegaskan bahwa hak seseorang dibatasi oleh kewajiban menghormati hak dan martabat orang lain. Kritik yang sehat harus disampaikan dengan santun tanpa merendahkan martabat sesama."
+        },
+        activity: {
+          type: "match",
+          instruction: "Pasangkan Pasal UUD 1945 di kiri dengan substansi HAM yang tepat di kanan!",
+          pairs: [
+            { left: "Pasal 28A", right: "Hak untuk hidup & mempertahankan hidup" },
+            { left: "Pasal 28C", right: "Hak memperoleh pendidikan & pengembangan diri" },
+            { left: "Pasal 28E", right: "Kebebasan beragama & berpendapat" },
+            { left: "Pasal 28J", right: "Kewajiban menghormati HAM orang lain" }
+          ]
+        },
+        quiz: [
+          {
+            q: "Manakah yang paling tepat menggambarkan ciri HAM bersifat 'Universal'?",
+            options: [
+              "HAM berlaku terbatas bagi warga negara yang telah berusia tujuh belas tahun.",
+              "HAM berlaku bagi seluruh manusia tanpa membedakan suku, agama, ras, atau status.",
+              "HAM dapat dialihkan kepada anggota keluarga apabila seseorang sedang berhalangan.",
+              "HAM diberikan oleh pemerintah setempat melalui surat keputusan resmi negara."
+            ],
+            answer: 1,
+            explanation: "Universal berarti HAM berlaku merata bagi setiap manusia di seluruh dunia tanpa diskriminasi apa pun."
+          },
+          {
+            q: "Pasal 28J UUD NRI Tahun 1945 menjadi landasan penting harmonisasi HAM di Indonesia karena mengatur tentang...",
+            options: [
+              "Kebebasan mutlak tanpa batas hukum bagi setiap warga negara di Indonesia.",
+              "Pembentukan lembaga Pengadilan HAM ad hoc untuk kasus pelanggaran masa lalu.",
+              "Kewajiban menghormati HAM orang lain serta tunduk pada pembatasan undang-undang.",
+              "Hak setiap warga negara untuk memperoleh pekerjaan dan penghidupan yang layak."
+            ],
+            answer: 2,
+            explanation: "Pasal 28J menegaskan bahwa pelaksanaan HAM tidak bersifat absolut, melainkan diimbangi kewajiban menghormati hak orang lain."
+          },
+          {
+            q: "Seorang siswa kelas XI menghargai temannya yang sedang menjalankan ibadah dan tidak mengganggu ketenangan saat berdoa. Sikap ini mencerminkan substansi HAM pada Pancasila sila...",
+            options: [
+              "Sila pertama tentang Ketuhanan Yang Maha Esa dan ibadah",
+              "Sila ketiga tentang Persatuan Indonesia dan cinta tanah air",
+              "Sila keempat tentang Kerakyatan dan musyawarah mufakat",
+              "Sila kelima tentang Keadilan Sosial bagi seluruh rakyat"
+            ],
+            answer: 0,
+            explanation: "Sila pertama menjamin hak kebebasan beragama, beribadah, dan sikap saling menghormati antarumat beragama."
+          }
+        ]
+      },
+
+      // ==================== MODUL 2 ====================
+      {
+        id: 2,
+        unit: 1,
+        code: "MODUL 2",
+        title: "Faktor Penyebab & Kasus Pelanggaran HAM di Indonesia",
+        shortDesc: "Faktor internal & eksternal, pelanggaran HAM ringan vs berat, kasus sejarah Indonesia, serta dampaknya.",
+        duration: "15 Menit",
+        icon: "⚠️",
+        objectives: [
+          "Membedakan faktor internal dan eksternal penyebab pelanggaran HAM.",
+          "Mengklasifikasikan pelanggaran HAM ringan dan pelanggaran HAM berat (UU No. 26 Tahun 2000).",
+          "Mengidentifikasi contoh kasus pelanggaran HAM dalam sejarah Indonesia maupun di sekolah.",
+          "Menganalisis dampak pelanggaran HAM bagi korban dan masyarakat."
+        ],
+        sections: [
+          {
+            title: "1. Faktor Internal & Eksternal Penyebab Pelanggaran HAM",
+            content: "Pelanggaran HAM tidak terjadi begitu saja. Ia lahir dari dorongan dari dalam diri pelaku (internal) maupun kondisi lingkungan/sistem (eksternal).",
+            cards: [
+              { label: "Internal: Sikap Egois", desc: "Terlalu mementingkan diri sendiri sehingga mengabaikan hak orang lain." },
+              { label: "Internal: Rendahnya Kesadaran HAM", desc: "Tidak memahami atau tidak peduli bahwa setiap orang punya martabat yang sama." },
+              { label: "Eksternal: Penyalahgunaan Kekuasaan", desc: "Pemegang otoritas menggunakan wewenang untuk menindas pihak lemah." },
+              { label: "Eksternal: Kesenjangan & Lemahnya Penegakan Hukum", desc: "Ketimpangan sosial-ekonomi dan aparat yang tidak tegas memicu keberulangan pelanggaran." }
+            ]
+          },
+          {
+            title: "2. Pelanggaran HAM Ringan vs Pelanggaran HAM Berat",
+            content: "Berdasarkan tingkat ancaman terhadap nyawa dan kemanusiaan (UU No. 26 Tahun 2000):",
+            table: {
+              headers: ["Kategori", "Karakteristik & Contoh"],
+              rows: [
+                ["Pelanggaran HAM Ringan", "Tidak mengancam keselamatan jiwa secara langsung, namun tetap merugikan martabat. Contoh: perundungan verbal (bullying), pencemaran nama baik, diskriminasi layanan, pemaksaan kehendak."],
+                ["Pelanggaran HAM Berat — Genosida", "Perbuatan dengan maksud menghancurkan seluruh atau sebagian kelompok bangsa, ras, etnis, atau agama."],
+                ["Pelanggaran HAM Berat — Kejahatan Kemanusiaan", "Serangan meluas atau sistematik terhadap penduduk sipil, seperti pembunuhan massal, perbudakan, penghilangan paksa, atau penyiksaan."]
+              ]
+            }
+          },
+          {
+            title: "3. Sejarah Kasus HAM di Indonesia & Konteks Sekolah",
+            content: "Mempelajari sejarah bukan untuk membuka luka lama, melainkan agar bangsa Indonesia tidak mengulangi kesalahan serupa (<em>never again</em>).",
+            list: [
+              "<strong>Kasus Sejarah Nasional:</strong> Tragedi Tanjung Priok (1984), Kasus Marsinah (1993), Peristiwa Trisakti & Semanggi (1998), serta Kasus Abepura (2000).",
+              "<strong>Di Lingkungan Sekolah:</strong> Perundungan (bullying) fisik maupun siber (cyberbullying), pengucilan siswa baru, senioritas berlebihan, dan diskriminasi perlakuan.",
+              "<strong>Dampak Pelanggaran HAM:</strong> Trauma psikologis berkepanjangan, hilangnya rasa aman, hancurnya kepercayaan sosial, hingga menurunnya prestasi belajar siswa."
+            ]
+          }
+        ],
+        islamicContext: "Islam secara tegas melarang kezaliman dan perundungan. Dalam QS. Al-Hujurat ayat 11, Allah melarang suatu kaum mengolok-olok kaum lain atau memanggil dengan gelar yang buruk—inilah fondasi utama anti-bullying di SMA IT Al Ishlah.",
+        caseStudy: {
+          title: "Fenomena Cyberbullying di Media Sosial Pelajar",
+          story: "Sebuah akun anonim di media sosial mengunggah foto candid seorang siswa tanpa izin disertai komentar mengejek, hingga siswa tersebut enggan masuk sekolah selama sepekan.",
+          analysis: "Tindakan ini termasuk pelanggaran HAM di ranah digital (pelanggaran hak atas privasi, rasa aman, dan martabat). Faktor internalnya adalah rendahnya empati dan sikap tidak toleran, sementara faktor eksternalnya adalah penyalahgunaan teknologi informasi."
+        },
+        activity: {
+          type: "classify",
+          instruction: "Tentukan apakah pernyataan berikut termasuk Faktor Internal atau Faktor Eksternal penyebab pelanggaran HAM!",
+          categories: ["Faktor Internal", "Faktor Eksternal"],
+          items: [
+            { text: "Sikap egois dan ingin menang sendiri dalam pergaulan.", answer: 0 },
+            { text: "Penyalahgunaan wewenang oleh oknum pejabat.", answer: 1 },
+            { text: "Rendahnya sikap toleransi terhadap perbedaan suku/agama.", answer: 0 },
+            { text: "Ketidaktegasan aparat penegak hukum dalam menindak pelanggar.", answer: 1 }
+          ]
+        },
+        quiz: [
+          {
+            q: "Menurut UU No. 26 Tahun 2000, dua bentuk pelanggaran HAM berat yang menjadi yurisdiksi Pengadilan HAM adalah...",
+            options: [
+              "Tindak pencurian barang dan pencemaran nama baik warga",
+              "Kejahatan genosida dan kejahatan terhadap kemanusiaan",
+              "Korupsi anggaran desa dan pelanggaran lalu lintas jalan",
+              "Perundungan di sekolah dan perselisihan antar kelompok"
+            ],
+            answer: 1,
+            explanation: "Pasal 7 UU No. 26 Tahun 2000 menetapkan pelanggaran HAM berat meliputi kejahatan genosida dan kejahatan terhadap kemanusiaan."
+          },
+          {
+            q: "Penyalahgunaan teknologi media sosial untuk menyebarkan fitnah dan perundungan siber (cyberbullying) termasuk faktor penyebab pelanggaran HAM kategori...",
+            options: [
+              "Faktor internal berupa dorongan biologis individu",
+              "Faktor eksternal berupa penyalahgunaan teknologi",
+              "Faktor bawaan berupa keturunan keluarga pelaku",
+              "Faktor lingkungan berupa letak geografis wilayah"
+            ],
+            answer: 1,
+            explanation: "Teknologi adalah sarana eksternal; ketika disalahgunakan untuk merugikan orang lain, ia menjadi faktor eksternal pelanggaran HAM."
+          },
+          {
+            q: "Mengapa kita perlu mempelajari kasus-kasus pelanggaran HAM masa lalu di Indonesia?",
+            options: [
+              "Untuk menumbuhkan rasa dendam serta kecurigaan antar generasi bangsa Indonesia.",
+              "Agar sejarah konflik masa lalu selalu diulang kembali dalam kehidupan masyarakat.",
+              "Sebagai pelajaran berharga agar pelanggaran serupa tidak terulang dan adil.",
+              "Karena hanya kasus masa lalu yang memiliki sanksi hukum tegas di pengadilan."
+            ],
+            answer: 2,
+            explanation: "Mempelajari sejarah pelanggaran HAM menumbuhkan kesadaran kolektif agar negara dan warga menjaga martabat kemanusiaan."
+          }
+        ]
+      },
+
+      // ==================== MODUL 3 ====================
+      {
+        id: 3,
+        unit: 1,
+        code: "MODUL 3",
+        title: "Upaya Penegakan dan Pemajuan HAM di Indonesia",
+        shortDesc: "Peran Komnas HAM, Pengadilan HAM, pemerintah, masyarakat, serta strategi sekolah ramah HAM & anti-perundungan.",
+        duration: "15 Menit",
+        icon: "🛡️",
+        objectives: [
+          "Membedakan upaya preventif (pencegahan) dan represif (penindakan) dalam penegakan HAM.",
+          "Menjelaskan tugas dan fungsi Komnas HAM serta Pengadilan HAM.",
+          "Menguraikan peran pemerintah, masyarakat, dan pelajar dalam pemajuan HAM.",
+          "Merancang strategi mencegah perundungan, diskriminasi, dan kekerasan di sekolah."
+        ],
+        sections: [
+          {
+            title: "1. Dua Pilar Penegakan HAM: Preventif & Represif",
+            content: "Penegakan HAM bertujuan menjamin setiap warga mendapatkan haknya secara utuh melalui dua pendekatan utama:",
+            cards: [
+              { label: "Upaya Preventif (Pencegahan)", desc: "Dilakukan sebelum pelanggaran terjadi: pendidikan HAM, penyuluhan hukum, pembentukan aturan sekolah anti-bullying, dan pembiasaan karakter." },
+              { label: "Upaya Represif (Penindakan)", desc: "Dilakukan setelah pelanggaran terjadi: penyelidikan oleh Komnas HAM, penuntutan oleh Jaksa Agung, serta pengadilan dan sanksi tegas bagi pelaku." }
+            ]
+          },
+          {
+            title: "2. Lembaga Penegak & Pemaju HAM di Indonesia",
+            content: "Indonesia membentuk lembaga khusus untuk memastikan perlindungan HAM berjalan independen dan akuntabel:",
+            list: [
+              "<strong>Komnas HAM (Komisi Nasional HAM):</strong> Lembaga mandiri yang berfungsi melakukan pengkajian, penelitian, penyuluhan, pemantauan, mediasi, serta penyelidikan awal dugaan pelanggaran HAM berat.",
+              "<strong>Pengadilan HAM:</strong> Pengadilan khusus di lingkungan Peradilan Umum (UU No. 26 Tahun 2000) yang berwenang memeriksa dan memutus perkara pelanggaran HAM berat.",
+              "<strong>KPAI (Komisi Perlindungan Anak Indonesia) & Komnas Perempuan:</strong> Lembaga khusus yang mengawal pemenuhan hak anak dan perempuan dari kekerasan serta diskriminasi.",
+              "<strong>LPSK (Lembaga Perlindungan Saksi dan Korban):</strong> Memberikan perlindungan keamanan dan pemulihan psikologis/restitusi bagi saksi dan korban."
+            ]
+          },
+          {
+            title: "3. Sekolah Ramah HAM & Strategi Anti-Perundungan",
+            content: "Sekolah adalah ruang paling dekat untuk mempraktikkan budaya HAM. Pelajar SMA IT Al Ishlah dapat menerapkan strategi <strong>3B (Berani Bicara, Bela Korban, Bangun Empati)</strong>:",
+            list: [
+              "Menolak menjadi penonton pasif (<em>bystander</em>) ketika melihat teman dirundung.",
+              "Melaporkan indikasi kekerasan/perundungan kepada Guru BK, wali kelas, atau tim TPPK (Tim Pencegahan dan Penanganan Kekerasan) sekolah.",
+              "Membiasakan komunikasi santun di kelas maupun di media sosial."
+            ]
+          }
+        ],
+        islamicContext: "Upaya pencegahan dan penegakan kebenaran mencerminkan prinsip <em>Amar Ma'ruf Nahi Munkar</em> yang dilakukan dengan hikmah dan keteladanan. Melindungi teman yang lemah adalah bagian dari akhlak mulia seorang mukmin.",
+        caseStudy: {
+          title: "Membentuk Duta Anti-Bullying di SMA IT Al Ishlah",
+          story: "OSIS melihat masih ada candaan berlebihan yang melukai perasaan siswa kelas X. Pengurus OSIS lalu menggagas program 'Sahabat Sebaya' bersama Guru BK untuk menyediakan kanal curhat aman dan kampanye etika bergaul.",
+          analysis: "Langkah OSIS merupakan contoh nyata <strong>upaya preventif pemajuan HAM</strong> di lingkungan sekolah yang melibatkan partisipasi aktif siswa (<em>student agency</em>)."
+        },
+        activity: {
+          type: "classify",
+          instruction: "Kelompokkan tindakan berikut ke dalam Upaya Preventif atau Upaya Represif!",
+          categories: ["Upaya Preventif", "Upaya Represif"],
+          items: [
+            { text: "Mengadakan sosialisasi anti-perundungan pada masa MPLS.", answer: 0 },
+            { text: "Menjatuhkan vonis hukuman bagi pelaku pelanggaran HAM berat di Pengadilan HAM.", answer: 1 },
+            { text: "Memasukkan materi HAM dalam kurikulum Pendidikan Pancasila.", answer: 0 },
+            { text: "Melakukan penyelidikan terhadap kasus kekerasan yang sudah terjadi.", answer: 1 }
+          ]
+        },
+        quiz: [
+          {
+            q: "Lembaga negara independen di Indonesia yang memiliki fungsi pengkajian, penyuluhan, pemantauan, dan mediasi di bidang HAM adalah...",
+            options: [
+              "Komisi Pemilihan Umum Republik Indonesia",
+              "Komisi Nasional Hak Asasi Manusia",
+              "Mahkamah Konstitusi Republik Indonesia",
+              "Badan Pemeriksa Keuangan Negara"
+            ],
+            answer: 1,
+            explanation: "Komnas HAM bertugas mengembangkan kondisi yang kondusif bagi pelaksanaan HAM melalui pengkajian, penyuluhan, pemantauan, dan mediasi."
+          },
+          {
+            q: "Jika kamu menyaksikan teman sekelasmu terus-menerus diejek hingga menangis, sikap paling tepat sebagai pelajar penjunjung HAM adalah...",
+            options: [
+              "Merekam kejadian tersebut lalu mengunggahnya ke media sosial agar segera viral.",
+              "Memilih diam saja di tempat duduk karena takut ikut dimusuhi oleh pelaku.",
+              "Menegur pelaku secara baik, menenangkan korban, dan melapor ke Guru BK.",
+              "Membalas pelaku dengan kekerasan fisik agar langsung merasakan akibat perbuatannya."
+            ],
+            answer: 2,
+            explanation: "Membela korban secara aman, menegur dengan bijak, dan melapor ke pihak sekolah adalah tindakan beradab untuk memutus rantai perundungan."
+          },
+          {
+            q: "Pengadilan HAM yang dibentuk khusus untuk memeriksa pelanggaran HAM berat berada di lingkungan...",
+            options: [
+              "Lingkungan Peradilan Militer Indonesia",
+              "Lingkungan Peradilan Agama Indonesia",
+              "Lingkungan Peradilan Umum Indonesia",
+              "Lingkungan Peradilan Tata Usaha Negara"
+            ],
+            answer: 2,
+            explanation: "Sesuai UU No. 26 Tahun 2000, Pengadilan HAM adalah pengadilan khusus yang berada di lingkungan Peradilan Umum."
+          }
+        ]
+      },
+
+      // ==================== MODUL 4 ====================
+      {
+        id: 4,
+        unit: 2,
+        code: "MODUL 4",
+        title: "Konsep, Prinsip, dan Nilai Demokrasi Pancasila",
+        shortDesc: "Makna demokrasi, 10 pilar Demokrasi Pancasila, kedaulatan rakyat, musyawarah mufakat, perbandingan dengan liberal, & perspektif Islam.",
+        duration: "15 Menit",
+        icon: "🤝",
+        objectives: [
+          "Menjelaskan pengertian demokrasi dan makna kedaulatan rakyat.",
+          "Menguraikan prinsip-prinsip pokok Demokrasi Pancasila.",
+          "Membandingkan Demokrasi Pancasila dengan Demokrasi Liberal.",
+          "Menghubungkan nilai musyawarah dalam Demokrasi Pancasila dengan konsep Syura dalam Islam."
+        ],
+        sections: [
+          {
+            title: "1. Pengertian Demokrasi & Kedaulatan Rakyat",
+            content: "Secara etimologis, demokrasi berasal dari bahasa Yunani: <strong>demos</strong> (rakyat) dan <strong>kratos</strong> (kekuasaan). Abraham Lincoln merumuskannya sebagai <em>pemerintahan dari rakyat, oleh rakyat, dan untuk rakyat</em>. Di Indonesia, Pasal 1 ayat (2) UUD 1945 menegaskan: <strong>'Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar.'</strong>",
+            cards: [
+              { label: "Demokrasi Berketuhanan", desc: "Kebebasan politik tetap berlandaskan nilai moral agama dan ketuhanan." },
+              { label: "Demokrasi dengan Rule of Law", desc: "Kekuasaan dibatasi hukum, bukan kekuasaan tanpa batas." },
+              { label: "Musyawarah untuk Mufakat", desc: "Mengutamakan dialog mencari titik temu sebelum voting." },
+              { label: "Keseimbangan Hak & Kewajiban", desc: "Menolak tirani mayoritas maupun anarki minoritas." }
+            ]
+          },
+          {
+            title: "2. Perbandingan Demokrasi Pancasila vs Demokrasi Liberal",
+            content: "Meski sama-sama menjunjung kedaulatan rakyat, keduanya memiliki karakter filosofis yang berbeda:",
+            table: {
+              headers: ["Aspek", "Demokrasi Pancasila", "Demokrasi Liberal"],
+              rows: [
+                ["Dasar Nilai", "Berlandaskan Pancasila (Ketuhanan, Kemanusiaan, Persatuan, Musyawarah, Keadilan).", "Berlandaskan kebebasan individu (individualisme) dan sekularisme."],
+                ["Pengambilan Keputusan", "Mengutamakan musyawarah mufakat; voting adalah jalan terakhir.", "Mengutamakan pemungutan suara terbanyak (voting)."],
+                ["Hubungan Agama & Negara", "Nilai agama menjadi sumber moral dalam kehidupan berbangsa.", "Memisahkan urusan agama sepenuhnya dari ruang publik/negara."],
+                ["Orientasi Kepentingan", "Menyeimbangkan kepentingan individu dan kepentingan bersama.", "Cenderung menonjolkan kebebasan dan hak individu."]
+              ]
+            }
+          }
+        ],
+        islamicContext: "Dalam Islam, prinsip demokrasi berkesesuaian dengan konsep <strong>Syura (Musyawarah)</strong> sebagaimana firman Allah dalam QS. Asy-Syura ayat 38: <em>'...sedang urusan mereka (diputuskan) dengan musyawarah antara mereka.'</em> Ditambah prinsip <strong>Al-'Adl</strong> (keadilan), <strong>Al-Musawah</strong> (persamaan), dan <strong>Amanah</strong>.",
+        caseStudy: {
+          title: "Musyawarah Menentukan Tema Bakti Sosial Kelas XI",
+          story: "Saat rapat kelas menentukan lokasi bakti sosial, 18 siswa memilih panti asuhan dan 12 siswa memilih pembersihan pesisir. Alih-alih langsung memaksakan suara terbanyak, ketua kelas mengajak berdiskusi hingga disepakati: semester ini ke panti asuhan, dan kegiatan lingkungan dilakukan saat program Adiwiyata bulan depan.",
+          analysis: "Inilah esensi <strong>musyawarah mufakat</strong> dalam Demokrasi Pancasila: semua aspirasi didengar, tidak ada kelompok yang merasa dikalahkan, dan keputusan lahir atas kesepakatan bersama dengan lapang dada."
+        },
+        activity: {
+          type: "classify",
+          instruction: "Bedakan ciri berikut: apakah lebih identik dengan Demokrasi Pancasila atau Demokrasi Liberal?",
+          categories: ["Demokrasi Pancasila", "Demokrasi Liberal"],
+          items: [
+            { text: "Mengutamakan musyawarah mufakat dan nilai kekeluargaan.", answer: 0 },
+            { text: "Menekankan kebebasan individu yang hampir mutlak dan sekuler.", answer: 1 },
+            { text: "Menjalankan demokrasi dengan berlandaskan nilai Ketuhanan YME.", answer: 0 },
+            { text: "Keputusan selalu ditentukan oleh suara terbanyak semata.", answer: 1 }
+          ]
+        },
+        quiz: [
+          {
+            q: "Makna Pasal 1 ayat (2) UUD NRI Tahun 1945 'Kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD' adalah...",
+            options: [
+              "Rakyat diperbolehkan bertindak bebas tanpa mengikuti aturan hukum negara.",
+              "Kekuasaan tertinggi milik rakyat dan dijalankan secara konstitusional.",
+              "Hanya MPR yang memegang kekuasaan mutlak tanpa batasan konstitusi.",
+              "Presiden dapat mengubah isi UUD kapan saja sesuai kebutuhan politik."
+            ],
+            answer: 1,
+            explanation: "Pasca amandemen UUD 1945, kedaulatan rakyat dilaksanakan berdasarkan konstitusi (UUD 1945), bukan hanya lewat satu lembaga."
+          },
+          {
+            q: "Dalam tradisi Islam, nilai yang paling selaras dengan sila keempat Pancasila tentang pengambilan keputusan bersama adalah...",
+            options: [
+              "Syura atau bermusyawarah bersama",
+              "Ghanimah atau harta rampasan",
+              "Kharaj atau pajak tanah negara",
+              "Uzlah atau mengasingkan diri"
+            ],
+            answer: 0,
+            explanation: "Syura berarti bermusyawarah untuk mengambil keputusan terbaik demi kemaslahatan bersama."
+          },
+          {
+            q: "Mengapa voting (pemungutan suara) dalam Demokrasi Pancasila ditempatkan sebagai langkah terakhir?",
+            options: [
+              "Karena pelaksanaan voting dilarang secara tegas oleh konstitusi dan undang-undang.",
+              "Agar persatuan dan sikap saling menghargai terjaga melalui mufakat terlebih dahulu.",
+              "Karena proses penghitungan suara membutuhkan waktu sangat lama dan biaya besar.",
+              "Agar kelompok minoritas tidak memperoleh kesempatan ikut menentukan hasil rapat."
+            ],
+            answer: 1,
+            explanation: "Musyawarah mufakat mencegah polarisasi menang-kalah dan menjaga semangat persatuan."
+          }
+        ]
+      },
+
+      // ==================== MODUL 5 ====================
+      {
+        id: 5,
+        unit: 2,
+        code: "MODUL 5",
+        title: "Dinamika Penerapan Demokrasi di Indonesia",
+        shortDesc: "Perjalanan demokrasi Indonesia: Liberal (1950–1959), Terpimpin (1959–1966), Orde Baru (1966–1998), hingga Reformasi (1998–sekarang).",
+        duration: "15 Menit",
+        icon: "⏳",
+        objectives: [
+          "Menjelaskan karakteristik dan tantangan Demokrasi Liberal (1950–1959).",
+          "Menganalisis penyimpangan dan dinamika Demokrasi Terpimpin (1959–1966).",
+          "Mengevaluasi kelebihan dan kekurangan Demokrasi Pancasila masa Orde Baru (1966–1998).",
+          "Mengidentifikasi kemajuan dan tantangan Demokrasi era Reformasi (1998–sekarang)."
+        ],
+        sections: [
+          {
+            title: "1. Linimasa 4 Era Penerapan Demokrasi di Indonesia",
+            content: "Perjalanan demokrasi Indonesia mengalami pasang surut seiring dinamika politik dan konstitusi:",
+            table: {
+              headers: ["Periode", "Ciri Utama & Evaluasi"],
+              rows: [
+                ["Demokrasi Parlementer / Liberal (1950–1959)", "Berlandaskan UUDS 1950. Sistem multipartai, kabinet sering jatuh-bangun (7 kabinet dalam 9 tahun). Kelebihannya: Pemilu 1955 berlangsung sangat demokratis dan kebebasan pers tinggi. Berakhir lewat Dekrit Presiden 5 Juli 1959."],
+                ["Demokrasi Terpimpin (1959–1966)", "Kembali ke UUD 1945. Kekuasaan sangat terpusat pada Presiden. Terjadi penyimpangan seperti pengangkatan Presiden seumur hidup dan pembubaran DPR hasil pemilu 1955."],
+                ["Demokrasi Pancasila Orde Baru (1966–1998)", "Menekankan stabilitas politik dan pembangunan ekonomi. Namun kebebasan pers dibatasi, partai disederhanakan menjadi 3 (PPP, Golkar, PDI), dan rotasi kekuasaan eksekutif tidak berjalan selama 32 tahun."],
+                ["Demokrasi Era Reformasi (1998–Sekarang)", "Amandemen UUD 1945, pembatasan masa jabatan presiden maksimal 2 periode, kebebasan pers, otonomi daerah, pemilu langsung (Presiden, DPR, DPD, Kepala Daerah), serta lahirnya MK dan KPK."]
+              ]
+            }
+          },
+          {
+            title: "2. Tantangan Demokrasi Indonesia Masa Kini",
+            content: "Meski kebebasan di era Reformasi jauh lebih baik, generasi muda kelas XI perlu mewaspadai tantangan baru:",
+            cards: [
+              { label: "Politik Uang (Money Politics)", desc: "Transaksi jual-beli suara yang merusak kualitas pemimpin terpilih." },
+              { label: "Hoaks & Polarisasi Digital", desc: "Penyebaran disinformasi di media sosial yang memecah belah masyarakat." },
+              { label: "Apatisme Politik Pemuda", desc: "Sikap cuek (golput) padahal suara generasi muda menentukan masa depan bangsa." },
+              { label: "Korupsi & Dinasti Politik", desc: "Penyalahgunaan jabatan untuk kepentingan pribadi atau golongan." }
+            ]
+          }
+        ],
+        islamicContext: "Sejarah mengajarkan bahwa kekuasaan tanpa kontrol mudah tergelincir pada kesewenang-wenangan. Dalam Islam, pemimpin adalah pelayan umat (<em>Sayyidul qaumi khadimuhum</em>) yang harus siap dikritik secara santun dan bertanggung jawab di hadapan rakyat maupun Allah SWT.",
+        caseStudy: {
+          title: "Pelajaran dari Pemilu 1955 vs Pemilu Era Reformasi",
+          story: "Pemilu 1955 dikenang sebagai pemilu paling jujur di era awal kemerdekaan, namun ketidakstabilan parlemen membuat kabinet cepat berganti. Di era Reformasi, sistem presidensial diperkuat agar pemerintahan stabil sekaligus tetap diawasi DPR dan rakyat.",
+          analysis: "Demokrasi yang sehat membutuhkan <strong>keseimbangan</strong> antara kebebasan aspirasi rakyat dan efektivitas jalannya pemerintahan (<em>checks and balances</em>)."
+        },
+        activity: {
+          type: "match",
+          instruction: "Cocokkan era demokrasi dengan peristiwa atau ciri khas utamanya!",
+          pairs: [
+            { left: "Demokrasi Liberal (1950–1959)", right: "Pemilu pertama 1955 & sering berganti kabinet" },
+            { left: "Demokrasi Terpimpin (1959–1966)", right: "Diawali Dekrit Presiden 5 Juli 1959" },
+            { left: "Era Orde Baru (1966–1998)", right: "Fusi partai politik menjadi PPP, Golkar, dan PDI" },
+            { left: "Era Reformasi (1998–sekarang)", right: "Pembatasan masa jabatan presiden maksimal 2 periode" }
+          ]
+        },
+        quiz: [
+          {
+            q: "Salah satu kelemahan utama pada masa Demokrasi Parlementer/Liberal (1950–1959) adalah...",
+            options: [
+              "Tidak ada satu pun partai politik yang diizinkan berdiri oleh pemerintah pusat.",
+              "Kabinet sering berganti dalam waktu singkat sehingga program pembangunan terhambat.",
+              "Presiden ditetapkan menjabat secara seumur hidup berdasarkan ketetapan parlemen.",
+              "Pemerintah tidak pernah menyelenggarakan pemilihan umum bagi seluruh rakyat."
+            ],
+            answer: 1,
+            explanation: "Tingginya mosi tidak percaya di parlemen menyebabkan kabinet sering jatuh-bangun selama 1950–1959."
+          },
+          {
+            q: "Capaian penting Demokrasi era Reformasi dalam mencegah kekuasaan absolut presiden adalah...",
+            options: [
+              "Menghapus keberadaan lembaga Dewan Perwakilan Rakyat dari sistem ketatanegaraan.",
+              "Membatasi masa jabatan presiden maksimal dua periode dalam jabatan sama.",
+              "Menetapkan sistem partai tunggal agar stabilitas politik nasional selalu terjaga.",
+              "Melarang seluruh media massa menyampaikan kritik terhadap kebijakan pemerintah."
+            ],
+            answer: 1,
+            explanation: "Amandemen Pasal 7 UUD 1945 membatasi masa jabatan Presiden dan Wakil Presiden maksimal dua kali dalam jabatan yang sama."
+          },
+          {
+            q: "Dekrit Presiden 5 Juli 1959 menandai berakhirnya era Demokrasi Liberal dan dimulainya era...",
+            options: [
+              "Era Demokrasi Reformasi",
+              "Era Demokrasi Orde Baru",
+              "Era Demokrasi Terpimpin",
+              "Era Demokrasi Parlementer"
+            ],
+            answer: 2,
+            explanation: "Dekrit Presiden 5 Juli 1959 memberlakukan kembali UUD 1945 dan mengawali era Demokrasi Terpimpin."
+          }
+        ]
+      },
+
+      // ==================== MODUL 6 ====================
+      {
+        id: 6,
+        unit: 2,
+        code: "MODUL 6",
+        title: "Membangun Kehidupan yang Demokratis di Indonesia",
+        shortDesc: "Pentingnya budaya demokratis, perilaku demokratis di keluarga, sekolah, masyarakat, serta partisipasi pemilih pemula.",
+        duration: "15 Menit",
+        icon: "🌱",
+        objectives: [
+          "Menjelaskan mengapa kehidupan yang demokratis penting bagi kemajuan bangsa.",
+          "Menunjukkan perilaku demokratis di lingkungan keluarga, sekolah, masyarakat, dan negara.",
+          "Memahami peran strategis pelajar SMA sebagai pemilih pemula yang cerdas dan kritis."
+        ],
+        sections: [
+          {
+            title: "1. Mengapa Kehidupan Demokratis Itu Penting?",
+            content: "Demokrasi bukan sekadar mencoblos setiap 5 tahun sekali, melainkan <strong>budaya hidup sehari-hari</strong>. Tanpa budaya demokratis, aturan yang baik sekalipun tidak akan bermakna.",
+            cards: [
+              { label: "Persamaan di Muka Hukum", desc: "Setiap warga diperlakukan sama tanpa memandang kekayaan atau jabatan." },
+              { label: "Partisipasi Pengambilan Keputusan", desc: "Kebijakan publik lahir dari aspirasi warga, bukan paksaan sepihak." },
+              { label: "Distribusi Pendapatan yang Adil", desc: "Kesejahteraan diupayakan merata bagi seluruh lapisan masyarakat." },
+              { label: "Kebebasan yang Bertanggung Jawab", desc: "Bebas berekspresi dengan tetap menghormati moral, hukum, dan orang lain." }
+            ]
+          },
+          {
+            title: "2. Praktik Perilaku Demokratis di 4 Lingkungan",
+            content: "Bagaimana wujud nyata budaya demokrasi bagi siswa kelas XI?",
+            list: [
+              "<strong>Di Keluarga:</strong> Mendiskusikan rencana liburan atau pembagian tugas rumah bersama orang tua dan saudara dengan saling menghormati.",
+              "<strong>Di Sekolah:</strong> Pemilihan Ketua OSIS secara jujur dan adil (Luber Jurdil), diskusi kelompok tanpa mendominasi, serta menerima kritik saat presentasi.",
+              "<strong>Di Masyarakat:</strong> Mengikuti musyawarah karang taruna/RT, menghormati tradisi lokal Gorontalo seperti <em>Huyula</em> (gotong royong), dan tidak menyebar hoaks.",
+              "<strong>Di Kehidupan Bernegara:</strong> Menjadi pemilih pemula yang cerdas (cek rekam jejak calon, tolak politik uang) dan taat membayar pajak/aturan."
+            ]
+          }
+        ],
+        islamicContext: "Kearifan lokal Gorontalo <strong>Huyula</strong> (gotong royong) dan falsafah <em>'Adati Hula-hula'a to Sara'a, Sara'a Hula-hula'a to Kuru'ani'</em> (Adat bersendikan syara', syara' bersendikan Al-Qur'an) mengajarkan bahwa musyawarah dan kebersamaan adalah ruh kemajuan masyarakat.",
+        caseStudy: {
+          title: "Pemilihan Ketua OSIS SMA IT Al Ishlah",
+          story: "Dua pasangan calon Ketua OSIS menggelar debat visi-misi di aula sekolah. Setelah penghitungan suara selesai, pasangan yang kalah segera menyalami pemenang dan bersedia bergabung mendukung program kerja OSIS.",
+          analysis: "Sikap sportif—siap menang tanpa sombong dan siap kalah tanpa dendam—adalah ciri kematangan <strong>budaya politik demokratis</strong> yang perlu dibiasakan sejak bangku SMA."
+        },
+        activity: {
+          type: "classify",
+          instruction: "Tentukan apakah sikap berikut mencerminkan Budaya Demokratis atau Sikap Anti-Demokrasi!",
+          categories: ["Budaya Demokratis", "Anti-Demokrasi"],
+          items: [
+            { text: "Menerima hasil keputusan rapat OSIS meski usulan pribadi tidak terpilih.", answer: 0 },
+            { text: "Menyebarkan berita palsu agar lawan debat kehilangan dukungan.", answer: 1 },
+            { text: "Memberi kesempatan teman yang pendiam untuk menyampaikan idenya.", answer: 0 },
+            { text: "Menerima amplop uang agar memilih calon tertentu saat pemilu.", answer: 1 }
+          ]
+        },
+        quiz: [
+          {
+            q: "Contoh perilaku demokratis yang paling tepat di lingkungan sekolah adalah...",
+            options: [
+              "Memaksakan pendapat pribadi dalam kerja kelompok karena merasa paling memahami materi.",
+              "Mengikuti pemilihan Ketua OSIS berdasarkan visi-misi serta integritas setiap calon.",
+              "Menolak melaksanakan hasil musyawarah kelas yang sudah disepakati bersama teman.",
+              "Mengabaikan tata tertib sekolah demi memperjuangkan kebebasan berekspresi pribadi."
+            ],
+            answer: 1,
+            explanation: "Memilih pemimpin secara rasional berdasarkan visi-misi dan integritas adalah latihan nyata berdemokrasi."
+          },
+          {
+            q: "Asas Pemilu di Indonesia dikenal dengan singkatan LUBER JURDIL. Huruf 'J' dan 'D' pada JURDIL berarti...",
+            options: [
+              "Jelas dan Aman dilaksanakan",
+              "Jujur dan Adil dilaksanakan",
+              "Jaya dan Aktif berpartisipasi",
+              "Jitu dan Andal hasilnya"
+            ],
+            answer: 1,
+            explanation: "LUBER JURDIL adalah singkatan dari Langsung, Umum, Bebas, Rahasia, Jujur, dan Adil."
+          },
+          {
+            q: "Salah satu peran penting pelajar SMA sebagai calon pemilih pemula dalam menjaga kualitas demokrasi adalah...",
+            options: [
+              "Bersikap apatis terhadap pemilu karena politik dianggap urusan orang dewasa.",
+              "Memverifikasi kebenaran informasi sebelum membagikannya serta menolak politik uang.",
+              "Ikut menuliskan ujaran kebencian di kolom komentar media sosial milik calon.",
+              "Memilih calon pemimpin hanya karena ikut tren tanpa mengenal rekam jejaknya."
+            ],
+            answer: 1,
+            explanation: "Literasi digital (cek fakta) dan sikap anti politik uang menjadikan pemilih pemula penjaga mutu demokrasi."
+          }
+        ]
+      },
+
+      // ==================== MODUL 7 ====================
+      {
+        id: 7,
+        unit: 3,
+        code: "MODUL 7",
+        title: "Konsep, Tujuan, dan Penggolongan Hukum di Indonesia",
+        shortDesc: "Hakikat hukum, unsur & ciri hukum, tujuan hukum, tata urutan peraturan perundang-undangan, serta penggolongan hukum.",
+        duration: "15 Menit",
+        icon: "⚖️",
+        objectives: [
+          "Menjelaskan pengertian, unsur, dan ciri-ciri hukum.",
+          "Menguraikan tujuan hukum (keadilan, kepastian, dan kemanfaatan).",
+          "Mengklasifikasikan penggolongan hukum menurut sumber, isi, tempat, dan waktu berlaku.",
+          "Menyebutkan hierarki peraturan perundang-undangan di Indonesia (UU No. 12 Tahun 2011)."
+        ],
+        sections: [
+          {
+            title: "1. Pengertian, Unsur, dan Tujuan Hukum",
+            content: "Indonesia adalah <strong>negara hukum</strong> (Pasal 1 ayat 3 UUD 1945). Hukum adalah kumpulan peraturan tingkah laku yang dibuat oleh badan resmi berwenang, bersifat memaksa, dan memiliki sanksi tegas bagi pelanggarnya.",
+            cards: [
+              { label: "Keadilan", desc: "Memberikan hak kepada setiap orang secara proporsional tanpa pilih kasih." },
+              { label: "Kepastian Hukum", desc: "Aturan jelas dan tertulis sehingga masyarakat tahu apa yang boleh dan dilarang." },
+              { label: "Kemanfaatan", desc: "Hukum harus membawa ketertiban, kedamaian, dan kesejahteraan bersama." },
+              { label: "Sanksi Tegas", desc: "Membedakan norma hukum dari norma kesopanan atau kebiasaan." }
+            ]
+          },
+          {
+            title: "2. Penggolongan Hukum di Indonesia",
+            content: "Agar mudah dipahami, hukum dikelompokkan berdasarkan beberapa kriteria:",
+            table: {
+              headers: ["Kriteria", "Pembagian & Contoh"],
+              rows: [
+                ["Menurut Isinya", "<strong>Hukum Publik</strong> (mengatur kepentingan umum/negara: Hukum Pidana, HTN, HAN) & <strong>Hukum Privat/Sipil</strong> (mengatur hubungan antarindividu: Hukum Perdata, Dagang)."],
+                ["Menurut Bentuknya", "<strong>Hukum Tertulis</strong> (UUD 1945, KUHP, UU) & <strong>Hukum Tidak Tertulis</strong> (Hukum Adat, Konvensi)."],
+                ["Menurut Waktu Berlakunya", "<strong>Ius Constitutum</strong> (hukum positif yang berlaku sekarang) & <strong>Ius Constituendum</strong> (hukum yang dicita-citakan di masa depan)."],
+                ["Menurut Sumbernya", "Undang-undang, Kebiasaan, Traktat (perjanjian internasional), Yurisprudensi (putusan hakim terdahulu), dan Doktrin (pendapat ahli)."]
+              ]
+            }
+          },
+          {
+            title: "3. Hierarki Peraturan Perundang-undangan (UU No. 12 Tahun 2011)",
+            content: "Peraturan yang lebih rendah tidak boleh bertentangan dengan peraturan yang lebih tinggi:",
+            list: [
+              "1. UUD NRI Tahun 1945 (Hukum Dasar Tertinggi)",
+              "2. Ketetapan MPR",
+              "3. Undang-Undang (UU) / Peraturan Pemerintah Pengganti UU (Perppu)",
+              "4. Peraturan Pemerintah (PP)",
+              "5. Peraturan Presiden (Perpres)",
+              "6. Peraturan Daerah (Perda) Provinsi",
+              "7. Peraturan Daerah (Perda) Kabupaten/Kota"
+            ]
+          }
+        ],
+        islamicContext: "Prinsip keadilan hukum tanpa pandang bulu telah dicontohkan Rasulullah SAW. Dalam QS. An-Nisa ayat 135, Allah memerintahkan agar kita menjadi penegak keadilan meski terhadap diri sendiri, orang tua, atau kerabat.",
+        caseStudy: {
+          title: "Sengketa Jual Beli vs Kasus Pencurian",
+          story: "Kasus A: Pak Budi tidak membayar utang pembelian barang kepada Pak Andi sesuai perjanjian. Kasus B: Seseorang membobol rumah warga dan mencuri sepeda motor.",
+          analysis: "Kasus A termasuk ranah <strong>Hukum Privat (Perdata)</strong> karena menyangkut perjanjian antarindividu, sedangkan Kasus B termasuk <strong>Hukum Publik (Pidana)</strong> karena mengancam ketertiban dan keamanan umum."
+        },
+        activity: {
+          type: "classify",
+          instruction: "Kelompokkan contoh berikut ke dalam Hukum Publik atau Hukum Privat!",
+          categories: ["Hukum Publik", "Hukum Privat"],
+          items: [
+            { text: "Hukum Pidana tentang tindak kejahatan pencurian.", answer: 0 },
+            { text: "Hukum Perdata tentang perjanjian jual beli tanah.", answer: 1 },
+            { text: "Hukum Tata Negara tentang kewenangan Presiden dan DPR.", answer: 0 },
+            { text: "Hukum Waris dan perjanjian kerja sama dagang antarindividu.", answer: 1 }
+          ]
+        },
+        quiz: [
+          {
+            q: "Hukum yang sedang berlaku saat ini pada suatu negara dan waktu tertentu disebut...",
+            options: [
+              "Ius Constituendum (hukum dicita-citakan)",
+              "Ius Constitutum (hukum positif)",
+              "Doktrin (pendapat para ahli)",
+              "Traktat (perjanjian antar negara)"
+            ],
+            answer: 1,
+            explanation: "Ius Constitutum adalah hukum positif yang berlaku saat ini, sedangkan Ius Constituendum adalah hukum yang dicita-citakan."
+          },
+          {
+            q: "Dalam tata urutan peraturan perundang-undangan di Indonesia (UU No. 12 Tahun 2011), kedudukan tertinggi ditempati oleh...",
+            options: [
+              "Undang-Undang dan Perppu Nasional",
+              "Peraturan Pemerintah Pusat Indonesia",
+              "UUD NRI Tahun 1945",
+              "Ketetapan Majelis Permusyawaratan Rakyat"
+            ],
+            answer: 2,
+            explanation: "UUD NRI Tahun 1945 adalah konstitusi dan sumber hukum tertinggi di Indonesia."
+          },
+          {
+            q: "Putusan hakim terdahulu yang diikuti oleh hakim berikutnya dalam memutus perkara yang serupa disebut...",
+            options: [
+              "Yurisprudensi putusan hakim",
+              "Traktat perjanjian negara",
+              "Konvensi kebiasaan negara",
+              "Doktrin pendapat ahli"
+            ],
+            answer: 0,
+            explanation: "Yurisprudensi merupakan salah satu sumber hukum formal yang berasal dari putusan hakim terdahulu."
+          }
+        ]
+      },
+
+      // ==================== MODUL 8 ====================
+      {
+        id: 8,
+        unit: 3,
+        code: "MODUL 8",
+        title: "Sistem Peradilan & Lembaga Penegak Hukum di Indonesia",
+        shortDesc: "Kekuasaan kehakiman (MA, MK, KY), 4 lingkungan peradilan, serta peran Kepolisian, Kejaksaan, Hakim, Advokat, dan KPK.",
+        duration: "15 Menit",
+        icon: "🏛️",
+        objectives: [
+          "Menjelaskan struktur kekuasaan kehakiman yang merdeka (MA, MK, dan KY).",
+          "Membedakan 4 lingkungan peradilan di bawah Mahkamah Agung.",
+          "Menguraikan tugas dan peran lembaga penegak hukum (Polri, Kejaksaan, Hakim, Advokat, KPK)."
+        ],
+        sections: [
+          {
+            title: "1. Struktur Kekuasaan Kehakiman & 4 Lingkungan Peradilan",
+            content: "Pasal 24 UUD 1945 menegaskan kekuasaan kehakiman adalah kekuasaan yang <strong>merdeka</strong> untuk menyelenggarakan peradilan guna menegakkan hukum dan keadilan.",
+            cards: [
+              { label: "Peradilan Umum", desc: "Menangani perkara pidana dan perdata bagi rakyat pada umumnya (PN, PT, MA)." },
+              { label: "Peradilan Agama", desc: "Menangani perkara perdata tertentu bagi umat Islam (perkawinan, waris, wakaf, ekonomi syariah)." },
+              { label: "Peradilan Militer", desc: "Menangani tindak pidana yang dilakukan oleh anggota TNI." },
+              { label: "Peradilan Tata Usaha Negara (PTUN)", desc: "Menangani sengketa keputusan pejabat/badan pemerintahan dengan warga." }
+            ]
+          },
+          {
+            title: "2. Lembaga Tinggi Peradilan & Penegak Hukum",
+            content: "Setiap lembaga memiliki peran saling melengkapi agar penegakan hukum objektif dan transparan:",
+            table: {
+              headers: ["Lembaga / Profesi", "Tugas & Kewenangan Utama"],
+              rows: [
+                ["Mahkamah Agung (MA)", "Pengadilan kasasi tertinggi; menguji peraturan di bawah UU terhadap UU."],
+                ["Mahkamah Konstitusi (MK)", "Menguji UU terhadap UUD 1945, memutus sengketa hasil Pemilu, dan sengketa lembaga negara."],
+                ["Komisi Yudisial (KY)", "Mengusulkan calon hakim agung dan menjaga kehormatan serta perilaku hakim."],
+                ["Kepolisian (Polri)", "Memelihara keamanan/ketertiban, menyelidiki dan menyidik tindak pidana."],
+                ["Kejaksaan", "Melakukan penuntutan perkara pidana di pengadilan dan mengeksekusi putusan hakim."],
+                ["Advokat (Pengacara)", "Memberikan jasa bantuan hukum dan pembelaan agar hak hukum warga terpenuhi."],
+                ["KPK", "Melakukan pencegahan, supervisi, penyelidikan, penyidikan, dan penuntutan tindak pidana korupsi."]
+              ]
+            }
+          }
+        ],
+        islamicContext: "Independensi hakim (tidak boleh menerima suap atau tekanan) sangat dijunjung dalam Islam. Rasulullah SAW bersabda bahwa hakim yang mengetahui kebenaran lalu memutus dengan adil akan mendapatkan tempat mulia di sisi Allah.",
+        caseStudy: {
+          title: "Ke Mana Perkara Ini Harus Diajukan?",
+          story: "Seorang warga merasa dirugikan oleh Surat Keputusan (SK) pencabutan izin usaha yang dikeluarkan oleh instansi pemerintah daerah secara sepihak.",
+          analysis: "Karena sengketa terjadi antara warga negara dengan keputusan pejabat/badan Tata Usaha Negara, maka lembaga peradilan yang berwenang memutus perkara tersebut adalah <strong>Pengadilan Tata Usaha Negara (PTUN)</strong>."
+        },
+        activity: {
+          type: "match",
+          instruction: "Pasangkan lembaga penegak hukum dengan kewenangan utamanya!",
+          pairs: [
+            { left: "Mahkamah Konstitusi (MK)", right: "Menguji Undang-Undang terhadap UUD 1945" },
+            { left: "Kejaksaan", right: "Melakukan penuntutan perkara pidana di sidang" },
+            { left: "Kepolisian (Polri)", right: "Melakukan penyelidikan & penyidikan tindak pidana" },
+            { left: "Peradilan Agama", right: "Memutus perkara waris, wakaf, & ekonomi syariah" }
+          ]
+        },
+        quiz: [
+          {
+            q: "Lembaga negara yang berwenang menguji Undang-Undang terhadap UUD NRI Tahun 1945 dan memutus perselisihan hasil Pemilu adalah...",
+            options: [
+              "Mahkamah Agung Republik Indonesia",
+              "Mahkamah Konstitusi Republik Indonesia",
+              "Komisi Yudisial Republik Indonesia",
+              "Pengadilan Tinggi Republik Indonesia"
+            ],
+            answer: 1,
+            explanation: "Sesuai Pasal 24C UUD 1945, MK berwenang menguji UU terhadap UUD dan memutus sengketa hasil Pemilu."
+          },
+          {
+            q: "Tugas utama Komisi Yudisial (KY) dalam sistem peradilan di Indonesia adalah...",
+            options: [
+              "Menangkap serta menahan pelaku tindak pidana korupsi di seluruh daerah.",
+              "Menjaga serta menegakkan kehormatan, keluhuran martabat, dan perilaku hakim.",
+              "Melakukan penuntutan perkara pidana terhadap terdakwa di pengadilan negeri.",
+              "Mengadili sengketa perbatasan wilayah laut maupun darat antar negara."
+            ],
+            answer: 1,
+            explanation: "KY berperan sebagai pengawas eksternal kode etik hakim sekaligus pengusul calon hakim agung."
+          },
+          {
+            q: "Jika terjadi sengketa ekonomi syariah atau pembagian waris bagi warga beragama Islam, perkara tersebut ditangani oleh...",
+            options: [
+              "Lingkungan Peradilan Militer",
+              "Lingkungan Peradilan Agama",
+              "Peradilan Tata Usaha Negara",
+              "Mahkamah Konstitusi Indonesia"
+            ],
+            answer: 1,
+            explanation: "Peradilan Agama berwenang menyelesaikan perkara perdata tertentu bagi umat Islam, termasuk waris dan ekonomi syariah."
+          }
+        ]
+      },
+
+      // ==================== MODUL 9 ====================
+      {
+        id: 9,
+        unit: 3,
+        code: "MODUL 9",
+        title: "Budaya Hukum, Kepatuhan, dan Integritas Pelajar",
+        shortDesc: "Kesadaran hukum, perilaku taat hukum di sekolah/masyarakat/negara, sanksi pelanggaran, serta pendidikan anti-korupsi.",
+        duration: "15 Menit",
+        icon: "🌟",
+        objectives: [
+          "Membedakan kepatuhan hukum karena kesadaran dan kepatuhan karena takut sanksi.",
+          "Menunjukkan sikap taat hukum di lingkungan keluarga, sekolah, masyarakat, dan jalan raya.",
+          "Menerapkan 9 nilai integritas anti-korupsi dalam kehidupan pelajar SMA."
+        ],
+        sections: [
+          {
+            title: "1. Dari Takut Sanksi Menuju Kesadaran Hukum",
+            content: "Masyarakat yang maju bukan masyarakat yang taat hanya ketika ada polisi, melainkan yang mematuhi hukum atas dasar <strong>kesadaran bahwa aturan dibuat demi kebaikan bersama</strong>.",
+            cards: [
+              { label: "Pengetahuan Hukum", desc: "Memahami aturan yang berlaku (misal: aturan lalu lintas, UU ITE, tata tertib sekolah)." },
+              { label: "Pemahaman Tujuan Hukum", desc: "Menyadari bahwa helm melindungi nyawa dan antre menciptakan keadilan." },
+              { label: "Sikap Positif terhadap Hukum", desc: "Menghargai aturan dan aparat penegak hukum yang bekerja jujur." },
+              { label: "Pola Perilaku Taat Hukum", desc: "Konsisten menaati aturan baik saat diawasi maupun saat sendirian." }
+            ]
+          },
+          {
+            title: "2. Contoh Kepatuhan Hukum & Budaya Anti-Korupsi Pelajar",
+            content: "Korupsi besar sering berawal dari ketidakjujuran kecil yang dibiarkan. Pelajar SMA IT Al Ishlah membangun integritas melalui pembiasaan nyata:",
+            list: [
+              "<strong>Di Sekolah:</strong> Tidak menyontek saat ujian, tidak memanipulasi nota keuangan kas kelas/OSIS, datang tepat waktu, dan menjaga fasilitas sekolah.",
+              "<strong>Di Jalan Raya:</strong> Menggunakan helm SNI, mematuhi lampu lalu lintas, dan tidak mengendarai motor sebelum memiliki SIM.",
+              "<strong>Di Dunia Digital:</strong> Tidak melakukan plagiarisme tugas, tidak menyebar hoaks/ujaran kebencian (mematuhi UU ITE).",
+              "<strong>9 Nilai Anti-Korupsi (KPK):</strong> Jujur, Peduli, Mandiri, Disiplin, Tanggung Jawab, Kerja Keras, Sederhana, Berani, dan Adil (<em>Jumat Bersepeda KK</em>)."
+            ]
+          }
+        ],
+        islamicContext: "Ketaatan saat tidak dilihat manusia disebut <strong>Muraqabah</strong> (merasa selalu diawasi Allah SWT) dan <strong>Ihsan</strong>. Inilah tingkat kesadaran hukum tertinggi yang melahirkan pelajar berintegritas dan anti-korupsi.",
+        caseStudy: {
+          title: "Kejujuran Bendahara Panitia Class Meeting",
+          story: "Setelah acara Class Meeting selesai, terdapat sisa dana Rp150.000 yang tidak tercatat di kuitansi awal. Bendahara panitia memilih melaporkan sisa dana tersebut secara transparan kepada pembina OSIS dan mengembalikannya ke kas sekolah.",
+          analysis: "Tindakan bendahara tersebut adalah bentuk nyata <strong>integritas dan budaya anti-korupsi</strong>. Kejujuran dalam mengelola amanah kecil melatih diri menjadi pemimpin bangsa yang bersih di masa depan."
+        },
+        activity: {
+          type: "classify",
+          instruction: "Identifikasi apakah perilaku berikut mencerminkan Budaya Taat Hukum atau Pelanggaran Hukum/Integritas!",
+          categories: ["Budaya Taat Hukum", "Pelanggaran Hukum/Integritas"],
+          items: [
+            { text: "Menyusun laporan keuangan kegiatan OSIS secara transparan dengan bukti kuitansi.", answer: 0 },
+            { text: "Menerobos lampu merah saat jalan sepi karena tidak ada petugas.", answer: 1 },
+            { text: "Mencantumkan sumber referensi saat mengutip tulisan untuk makalah.", answer: 0 },
+            { text: "Mengambil barang teman tanpa izin atau menyontek saat penilaian.", answer: 1 }
+          ]
+        },
+        quiz: [
+          {
+            q: "Tingkat kepatuhan hukum yang paling ideal dalam masyarakat demokratis adalah menaati aturan karena...",
+            options: [
+              "Merasa takut terkena denda tilang dan sanksi berat dari petugas.",
+              "Sedang diawasi oleh kamera CCTV jalan raya dan guru piket.",
+              "Kesadaran diri bahwa hukum melindungi keselamatan serta keadilan bersama.",
+              "Ingin memperoleh pujian maupun pengakuan dari lingkungan teman sebaya."
+            ],
+            answer: 2,
+            explanation: "Kesadaran hukum internal membuat seseorang konsisten taat aturan kapan pun dan di mana pun."
+          },
+          {
+            q: "Seorang siswa tidak menyalin jawaban teman saat ujian meskipun pengawas sedang keluar ruangan sebentar. Sikap ini mencerminkan nilai anti-korupsi, yaitu...",
+            options: [
+              "Kejujuran dan kemandirian belajar",
+              "Kesombongan dan ego pribadi",
+              "Apatisme terhadap aturan kelas",
+              "Individualisme dalam pergaulan sekolah"
+            ],
+            answer: 0,
+            explanation: "Jujur dan mandiri adalah fondasi utama integritas pelajar untuk mencegah budaya curang/korupsi."
+          },
+          {
+            q: "Manakah perilaku di jalan raya yang menunjukkan kepatuhan hukum bagi pelajar SMA?",
+            options: [
+              "Menggunakan knalpot bising di jalan raya agar terlihat menarik perhatian teman.",
+              "Memakai helm SNI, mematuhi rambu lalu lintas, serta memiliki SIM sah.",
+              "Berboncengan tiga orang saat pulang sekolah demi menghemat waktu perjalanan.",
+              "Bermain ponsel sambil mengendarai sepeda motor di ruas jalanan yang ramai."
+            ],
+            answer: 1,
+            explanation: "Mematuhi syarat keselamatan (helm SNI, SIM, rambu) adalah wujud ketaatan hukum dan menghargai hak keselamatan pengguna jalan lain."
+          }
+        ]
+      }
+    ];
+
+    /*************************************************************************
+     * 3. DATA SIMULASI PENGAMBILAN KEPUTUSAN ("BAGAIMANA SIKAPMU?")
+     *************************************************************************/
+    const SIMULATIONS = [
+      {
+        id: 1,
+        badge: "Modul 1–3 • HAM & Anti-Perundungan",
+        title: "Dilema Grup Chat Kelas XI",
+        scenario: "Kamu adalah pengurus OSIS sekaligus anggota grup kelas XI. Malam ini, beberapa teman populer membuat stiker wajah seorang siswa baru yang pemalu dan menertawakannya ramai-ramai di grup. Siswa baru itu langsung keluar dari grup.",
+        choices: [
+          {
+            text: "Menegur secara santun di grup bahwa candaan itu melanggar martabat teman, lalu menghubungi siswa baru tersebut untuk menguatkannya.",
+            impact: { keadilan: +25, musyawarah: +15, integritas: +25 },
+            feedback: "Luar biasa! Kamu menerapkan Pasal 28J UUD 1945 dan upaya preventif HAM. Kamu berani membela martabat teman dengan cara yang bijak tanpa memicu permusuhan.",
+            rating: "Sangat Tepat"
+          },
+          {
+            text: "Memilih diam saja dan tidak menanggapi obrolan grup agar tidak ikut dijadikan bahan olok-olok oleh teman-teman populer tersebut.",
+            impact: { keadilan: -10, musyawarah: 0, integritas: -10 },
+            feedback: "Diam saat melihat perundungan menjadikan kita penonton pasif (bystander). Ketidakpedulian membuat pelanggaran HAM ringan di sekolah terus berulang.",
+            rating: "Kurang Tepat"
+          },
+          {
+            text: "Memarahi teman-teman pembuat stiker dengan kata-kata keras di grup kelas agar mereka merasa malu dan langsung jera saat itu.",
+            impact: { keadilan: +5, musyawarah: -15, integritas: +5 },
+            feedback: "Niatmu membela korban sudah baik, namun membalas dengan kata-kata kasar justru memicu konflik baru. Gunakan komunikasi asertif dan santun (hikmah).",
+            rating: "Perlu Diperbaiki"
+          }
+        ]
+      },
+      {
+        id: 2,
+        badge: "Modul 4–6 • Demokrasi Pancasila",
+        title: "Kebuntuan Rapat Program Kerja OSIS",
+        scenario: "Dalam rapat OSIS SMA IT Al Ishlah, terjadi perdebatan sengit antara dua kubu tentang kegiatan peringatan Hari Kemerdekaan: Kubu A ingin lomba e-sports, Kubu B ingin lomba pidato kebangsaan dan bakti sosial. Suasana mulai memanas.",
+        choices: [
+          {
+            text: "Memfasilitasi dialog terbuka, mendengar alasan tiap kubu, lalu merumuskan jalan tengah gabungan bakti sosial, pidato, dan lomba digital.",
+            impact: { keadilan: +20, musyawarah: +30, integritas: +20 },
+            feedback: "Tepat sekali! Inilah inti Demokrasi Pancasila dan konsep Syura: mengutamakan musyawarah mufakat untuk melahirkan solusi kolaboratif yang merangkul semua pihak.",
+            rating: "Sangat Tepat"
+          },
+          {
+            text: "Sebagai pemimpin rapat, kamu langsung memutuskan sepihak mengikuti usulan Kubu B tanpa memberi waktu lagi bagi Kubu A menjelaskan.",
+            impact: { keadilan: -10, musyawarah: -20, integritas: -5 },
+            feedback: "Keputusan sepihak tanpa mendengar aspirasi mencerminkan sikap otoriter, bukan Demokrasi Pancasila. Musyawarah membutuhkan ruang dengar yang adil.",
+            rating: "Kurang Tepat"
+          },
+          {
+            text: "Langsung memotong diskusi yang sedang berlangsung dan melakukan voting cepat meski anggota belum memahami manfaat masing-masing usulan tersebut.",
+            impact: { keadilan: +5, musyawarah: +5, integritas: +10 },
+            feedback: "Voting memang sah secara demokrasi, namun dalam Demokrasi Pancasila voting adalah jalan terakhir setelah musyawarah mendalam benar-benar diupayakan.",
+            rating: "Cukup Baik"
+          }
+        ]
+      },
+      {
+        id: 3,
+        badge: "Modul 5–6 • Literasi Digital & Demokrasi",
+        title: "Viralnya Berita Panas Jelang Pemilihan",
+        scenario: "Menjelang pemilihan kepala daerah, kamu menerima pesan berantai di media sosial yang menuduh salah satu calon melakukan pelanggaran berat. Pesan itu tidak menyertakan sumber berita resmi, namun sudah dibagikan banyak orang.",
+        choices: [
+          {
+            text: "Menahan diri tidak langsung membagikan pesan itu, lalu memeriksa kebenaran informasinya lewat media kredibel atau situs cek fakta resmi.",
+            impact: { keadilan: +20, musyawarah: +20, integritas: +25 },
+            feedback: "Hebat! Prinsip Tabayyun (cek fakta) sangat krusial menjaga kesehatan demokrasi digital sekaligus mematuhi UU ITE agar tidak ikut menyebarkan fitnah.",
+            rating: "Sangat Tepat"
+          },
+          {
+            text: "Langsung meneruskan pesan berantai tersebut ke grup keluarga dengan tambahan kalimat peringatan agar semua anggota keluarga lebih berhati-hati saja.",
+            impact: { keadilan: -15, musyawarah: -10, integritas: -15 },
+            feedback: "Meneruskan kabar yang belum jelas kebenarannya tetap berkontribusi menyebarkan hoaks dan memperkeruh polarisasi masyarakat.",
+            rating: "Kurang Tepat"
+          },
+          {
+            text: "Menulis komentar sinis yang menyerang pribadi pendukung calon tersebut di media sosial agar masyarakat segera mengetahui keburukan pasangan calonnya.",
+            impact: { keadilan: -15, musyawarah: -20, integritas: -10 },
+            feedback: "Ujaran kebencian merusak persatuan dan melanggar etika kebebasan berpendapat yang bertanggung jawab.",
+            rating: "Kurang Tepat"
+          }
+        ]
+      },
+      {
+        id: 4,
+        badge: "Modul 7–9 • Budaya Hukum & Integritas",
+        title: "Ujian Kejujuran Pengelolaan Dana Kegiatan",
+        scenario: "Kamu ditunjuk sebagai panitia konsumsi kegiatan sekolah. Penjual katering menawarkan kuitansi kosong agar kamu bisa menuliskan harga sedikit lebih tinggi dan mengambil selisihnya sebagai 'uang lelah'.",
+        choices: [
+          {
+            text: "Menolak tawaran tersebut secara sopan dan meminta kuitansi sesuai harga transaksi asli demi menjaga amanah serta transparansi laporan keuangan.",
+            impact: { keadilan: +25, musyawarah: +10, integritas: +30 },
+            feedback: "Luar biasa! Kamu mempraktikkan budaya anti-korupsi dan sifat Muraqabah. Menggelembungkan kuitansi (mark-up) adalah bibit tindak pidana korupsi.",
+            rating: "Sangat Tepat"
+          },
+          {
+            text: "Menerima tawaran itu sedikit saja karena merasa sudah bekerja keras mengurus seluruh kebutuhan konsumsi panitia sejak hari persiapan kegiatan.",
+            impact: { keadilan: -20, musyawarah: -5, integritas: -25 },
+            feedback: "Sekecil apa pun, manipulasi nota (mark-up) adalah pelanggaran integritas dan hukum. Kerja keras tidak membenarkan pengambilan dana secara tidak sah.",
+            rating: "Kurang Tepat"
+          },
+          {
+            text: "Menerima kuitansi kosong tersebut lalu mengajak teman panitia lain membagi rata selisih dananya agar seluruh anggota panitia merasa senang.",
+            impact: { keadilan: -25, musyawarah: -15, integritas: -30 },
+            feedback: "Mengajak orang lain berbuat curang adalah bentuk korupsi berjamaah yang merusak tatanan hukum dan moral.",
+            rating: "Kurang Tepat"
+          }
+        ]
+      }
+    ];
+
+    /*************************************************************************
+     * 4. DATA ARENA GAME (DETEKTIF KLASIFIKASI & TANTANGAN KILAT)
+     *************************************************************************/
+    const DETECTIVE_ITEMS = [
+      { text: "Kejahatan Genosida & Kejahatan terhadap Kemanusiaan", cat: "HAM", hint: "Pelanggaran HAM Berat (UU No. 26/2000)" },
+      { text: "Pasal 28A–28J UUD NRI Tahun 1945", cat: "HAM", hint: "Jaminan konstitusional HAM di Indonesia" },
+      { text: "Komnas HAM & Pengadilan HAM", cat: "HAM", hint: "Lembaga pemajuan dan penegakan HAM" },
+      { text: "Musyawarah untuk mufakat & konsep Syura", cat: "Demokrasi", hint: "Ciri khas Demokrasi Pancasila" },
+      { text: "Pemilu 1955 & Kabinet sering jatuh-bangun", cat: "Demokrasi", hint: "Dinamika Demokrasi Liberal (1950–1959)" },
+      { text: "Asas Pemilu LUBER JURDIL", cat: "Demokrasi", hint: "Prinsip pemilihan umum demokratis" },
+      { text: "Mahkamah Agung, Mahkamah Konstitusi, & Komisi Yudisial", cat: "Hukum", hint: "Lembaga kekuasaan kehakiman Indonesia" },
+      { text: "Ius Constitutum (Hukum Positif) & Yurisprudensi", cat: "Hukum", hint: "Penggolongan dan sumber hukum" },
+      { text: "Peradilan Umum, Agama, Militer, dan PTUN", cat: "Hukum", hint: "4 lingkungan peradilan di bawah MA" },
+      { text: "Menolak praktik mark-up kuitansi & taat rambu lalu lintas", cat: "Hukum", hint: "Budaya hukum & integritas anti-korupsi" }
+    ];
+
+    const FLASH_QUESTIONS = [
+      { q: "HAM sudah melekat pada manusia sejak lahir sebagai anugerah Tuhan. Ciri ini disebut...", opts: ["Bersifat Hakiki", "Bersifat Sementara", "Bersifat Eksklusif", "Bersifat Terbatas"], ans: 0 },
+      { q: "Pasal UUD 1945 yang mengatur kewajiban menghormati HAM orang lain adalah...", opts: ["Pasal 28A", "Pasal 28C", "Pasal 28J", "Pasal 27A"], ans: 2 },
+      { q: "Sikap egois dan rendahnya kesadaran HAM termasuk faktor penyebab pelanggaran HAM...", opts: ["Faktor Eksternal", "Faktor Internal", "Faktor Struktural", "Faktor Geografis"], ans: 1 },
+      { q: "Sosialisasi anti-bullying di sekolah merupakan upaya penegakan HAM yang bersifat...", opts: ["Upaya Represif", "Upaya Kuratif", "Upaya Preventif", "Upaya Koersif"], ans: 2 },
+      { q: "Dalam Demokrasi Pancasila, langkah utama dalam mengambil keputusan bersama adalah...", opts: ["Voting langsung", "Musyawarah mufakat", "Keputusan sepihak", "Undian terbuka"], ans: 1 },
+      { q: "Dekrit Presiden 5 Juli 1959 menandai dimulainya periode...", opts: ["Demokrasi Liberal", "Demokrasi Terpimpin", "Demokrasi Orde Baru", "Demokrasi Reformasi"], ans: 1 },
+      { q: "Pembatasan masa jabatan presiden maksimal 2 periode lahir pada era...", opts: ["Demokrasi Liberal", "Demokrasi Terpimpin", "Demokrasi Orde Baru", "Demokrasi Reformasi"], ans: 3 },
+      { q: "Peraturan perundang-undangan tertinggi di Indonesia adalah...", opts: ["Undang-Undang RI", "Peraturan Presiden", "UUD NRI 1945", "Ketetapan MPR RI"], ans: 2 },
+      { q: "Lembaga yang berwenang menguji Undang-Undang terhadap UUD 1945 adalah...", opts: ["Mahkamah Agung", "Mahkamah Konstitusi", "Komisi Yudisial", "Kejaksaan Agung"], ans: 1 },
+      { q: "Sengketa antara warga dengan keputusan pejabat pemerintah diselesaikan di...", opts: ["Peradilan Agama", "Peradilan Militer", "Peradilan TUN", "Peradilan Umum"], ans: 2 },
+      { q: "Hukum yang mengatur hubungan antarindividu seperti perjanjian jual beli termasuk...", opts: ["Hukum Publik", "Hukum Privat", "Hukum Negara", "Hukum Pidana"], ans: 1 },
+      { q: "Falsafah gotong royong khas masyarakat Gorontalo yang selaras dengan demokrasi adalah...", opts: ["Tradisi Huyula", "Tradisi Subak", "Tradisi Sasi", "Tradisi Mapalus"], ans: 0 }
+    ];
+
+    /*************************************************************************
+     * 5. DATA GLOSARIUM PENDIDIKAN PANCASILA XI
+     *************************************************************************/
+    const GLOSSARY = [
+      { term: "HAM (Hak Asasi Manusia)", cat: "Bab 1", def: "Seperangkat hak yang melekat pada hakikat dan keberadaan manusia sebagai makhluk Tuhan YME dan wajib dihormati serta dilindungi negara." },
+      { term: "Non-Derogable Rights", cat: "Bab 1", def: "Hak asasi manusia yang tidak dapat dikurangi dalam keadaan apa pun, seperti hak hidup, hak tidak disiksa, dan hak beragama (Pasal 28I UUD 1945)." },
+      { term: "Genosida", cat: "Bab 1", def: "Pelanggaran HAM berat berupa perbuatan dengan maksud menghancurkan seluruh atau sebagian kelompok bangsa, ras, etnis, atau agama." },
+      { term: "Komnas HAM", cat: "Bab 1", def: "Lembaga mandiri yang setingkat lembaga negara lainnya untuk mengkaji, meneliti, menyuluh, memantau, dan memediasi persoalan HAM." },
+      { term: "Upaya Preventif", cat: "Bab 1", def: "Langkah pencegahan sebelum pelanggaran HAM terjadi, misalnya melalui pendidikan, sosialisasi, dan pembiasaan karakter." },
+      { term: "Upaya Represif", cat: "Bab 1", def: "Langkah penindakan hukum setelah pelanggaran terjadi, seperti penyelidikan, pengadilan, dan pemberian sanksi." },
+      { term: "Kedaulatan Rakyat", cat: "Bab 2", def: "Prinsip bahwa kekuasaan tertinggi dalam negara berada di tangan rakyat dan dilaksanakan menurut UUD 1945." },
+      { term: "Syura", cat: "Bab 2", def: "Prinsip musyawarah dalam Islam untuk mengambil keputusan bersama secara adil dan bijaksana demi kemaslahatan umat." },
+      { term: "LUBER JURDIL", cat: "Bab 2", def: "Asas Pemilu di Indonesia: Langsung, Umum, Bebas, Rahasia, Jujur, dan Adil." },
+      { term: "Huyula", cat: "Bab 2", def: "Tradisi gotong royong dan kebersamaan masyarakat Gorontalo yang mencerminkan nilai persatuan dan demokrasi sosial." },
+      { term: "Ius Constitutum", cat: "Bab 3", def: "Hukum positif yang sedang berlaku saat ini di suatu negara pada waktu tertentu." },
+      { term: "Yurisprudensi", cat: "Bab 3", def: "Keputusan hakim terdahulu yang dijadikan pedoman oleh hakim berikutnya dalam memutus perkara yang serupa." },
+      { term: "Mahkamah Konstitusi (MK)", cat: "Bab 3", def: "Lembaga kekuasaan kehakiman yang berwenang menguji UU terhadap UUD 1945 dan memutus perselisihan hasil Pemilu." },
+      { term: "PTUN", cat: "Bab 3", def: "Pengadilan Tata Usaha Negara yang berwenang menyelesaikan sengketa antara warga dengan keputusan pejabat/badan pemerintahan." },
+      { term: "Muraqabah", cat: "Bab 3", def: "Kesadaran diri bahwa setiap perbuatan selalu diawasi Allah SWT, sehingga melahirkan integritas dan kepatuhan hukum sejati." }
+    ];
+
+    /*************************************************************************
+     * 6. STATE & GAMIFICATION SYSTEM (Disimpan di localStorage)
+     *************************************************************************/
+    const DEFAULT_STATE = {
+      studentName: "Pelajar Al Ishlah",
+      studentClass: "XI SMA IT",
+      xp: 0,
+      completedModules: [],     // array of module IDs where quiz >= 2/3 or marked done
+      completedActivities: [],  // array of module IDs where mini-activity solved
+      completedQuizzes: {},     // { moduleId: bestScore }
+      moduleProgress: {},       // { moduleId: { materi: true, kasus: true } } untuk alur bertahap
+      completedSimulations: [], // array of simulation IDs
+      bestDetectiveScore: 0,
+      bestFlashScore: 0,
+      darkMode: false
+    };
+
+    let state = { ...DEFAULT_STATE };
+    let currentView = 'home';
+    let activeModuleId = 1;
+    let activeModuleTab = 'materi'; // 'materi' | 'kasus' | 'aktivitas' | 'kuis'
+
+    // Helper Pembelajaran Bertahap (Sequential Gating)
+    function isModuleUnlocked(modId) {
+      if (modId <= 1) return true;
+      return state.completedModules.includes(modId - 1);
+    }
+
+    function isTabUnlocked(modId, tab) {
+      if (tab === 'materi') return true;
+      const prog = (state.moduleProgress && state.moduleProgress[modId]) || {};
+      const modDone = state.completedModules.includes(modId);
+      if (tab === 'kasus') return !!prog.materi || modDone;
+      if (tab === 'aktivitas') return !!prog.kasus || state.completedActivities.includes(modId) || modDone;
+      if (tab === 'kuis') return state.completedActivities.includes(modId) || modDone;
+      return false;
+    }
+
+    function markStepDone(modId, step, nextTab = null) {
+      if (!state.moduleProgress) state.moduleProgress = {};
+      if (!state.moduleProgress[modId]) state.moduleProgress[modId] = {};
+      const wasDone = !!state.moduleProgress[modId][step];
+      state.moduleProgress[modId][step] = true;
+      saveState();
+
+      if (!wasDone) {
+        SoundFX.play('correct');
+        if (step === 'materi') showToast('✓ Peta Materi selesai dibaca! Studi Kasus kini terbuka.', 'emerald');
+        if (step === 'kasus') showToast('✓ Analisis Studi Kasus dipelajari! Aktivitas kini terbuka.', 'emerald');
+      } else {
+        SoundFX.play('click');
+      }
+
+      if (nextTab) {
+        activeModuleTab = nextTab;
+        renderModuleDetail(document.getElementById('app-root'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // Load saved progress safely
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('pancalab_xi_alishlah_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...DEFAULT_STATE, ...parsed, moduleProgress: parsed.moduleProgress || {} };
+        }
+      } catch (e) {
+        state = { ...DEFAULT_STATE };
+      }
+      applyTheme();
+      updateHeaderStats();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('pancalab_xi_alishlah_v1', JSON.stringify(state));
+      } catch (e) { /* Abaikan jika localStorage dibatasi */ }
+      updateHeaderStats();
+    }
+
+    // Level & Badges Calculation
+    function getLevelInfo(xp) {
+      const levels = [
+        { lv: 1, title: "Tunas Pancasila", min: 0, next: 150 },
+        { lv: 2, title: "Pelajar Beradab", min: 150, next: 350 },
+        { lv: 3, title: "Duta Demokrasi", min: 350, next: 600 },
+        { lv: 4, title: "Penegak Keadilan", min: 600, next: 900 },
+        { lv: 5, title: "Garda Utama Nusantara", min: 900, next: 1500 }
+      ];
+      let current = levels[0];
+      for (const l of levels) {
+        if (xp >= l.min) current = l;
+      }
+      const pct = Math.min(100, Math.round(((xp - current.min) / (current.next - current.min)) * 100));
+      return { ...current, pct };
+    }
+
+    function getBadges() {
+      const hamDone = [1, 2, 3].every(id => state.completedModules.includes(id));
+      const demDone = [4, 5, 6].every(id => state.completedModules.includes(id));
+      const hukDone = [7, 8, 9].every(id => state.completedModules.includes(id));
+      const simDone = state.completedSimulations.length >= 4;
+      const gamePro = state.bestDetectiveScore >= 80 || state.bestFlashScore >= 70;
+
+      return [
+        { id: 'ham', icon: '🕊️', name: 'Pejuang HAM', desc: 'Tuntaskan Modul 1–3', earned: hamDone },
+        { id: 'dem', icon: '🏛️', name: 'Arsitek Demokrasi', desc: 'Tuntaskan Modul 4–6', earned: demDone },
+        { id: 'huk', icon: '⚖️', name: 'Pelajar Taat Hukum', desc: 'Tuntaskan Modul 7–9', earned: hukDone },
+        { id: 'sim', icon: '🧭', name: 'Bijak Bersikap', desc: 'Selesaikan 4 Simulasi', earned: simDone },
+        { id: 'gam', icon: '🏆', name: 'Juara Arena', desc: 'Skor tinggi di Arena Game', earned: gamePro }
+      ];
+    }
+
+    function addXP(amount, reason = "") {
+      const oldLv = getLevelInfo(state.xp).lv;
+      state.xp += amount;
+      const newLv = getLevelInfo(state.xp).lv;
+      saveState();
+
+      if (newLv > oldLv) {
+        SoundFX.play('levelup');
+        const info = getLevelInfo(state.xp);
+        showToast(`🎉 Naik Level! Sekarang Lv.${info.lv} (${info.title})`, 'amber');
+      } else if (amount > 0) {
+        showToast(`+${amount} XP ${reason ? '• ' + reason : ''}`, 'emerald');
+      }
+    }
+
+    function updateHeaderStats() {
+      const info = getLevelInfo(state.xp);
+      const xpEl = document.getElementById('header-xp');
+      const lvEl = document.getElementById('header-level');
+      if (xpEl) xpEl.textContent = state.xp;
+      if (lvEl) lvEl.textContent = `Lv. ${info.lv}`;
+    }
+
+    /*************************************************************************
+     * 7. UI HELPERS: THEME, SOUND, TOAST, MODAL, NAVIGATION
+     *************************************************************************/
+    function applyTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      if (state.darkMode) {
+        html.classList.add('dark');
+        if (icon) icon.textContent = '☀️';
+      } else {
+        html.classList.remove('dark');
+        if (icon) icon.textContent = '🌙';
+      }
+    }
+
+    function toggleTheme() {
+      SoundFX.play('click');
+      state.darkMode = !state.darkMode;
+      applyTheme();
+      saveState();
+    }
+
+    function toggleSound() {
+      SoundFX.enabled = !SoundFX.enabled;
+      const icon = document.getElementById('sound-icon');
+      if (icon) icon.textContent = SoundFX.enabled ? '🔊' : '🔇';
+      if (SoundFX.enabled) SoundFX.play('click');
+      showToast(SoundFX.enabled ? 'Efek suara diaktifkan' : 'Efek suara dimatikan', 'slate');
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function showToast(message, color = 'emerald') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const colors = {
+        emerald: 'bg-emerald-600 text-white border-emerald-500',
+        amber: 'bg-amber-500 text-slate-950 border-amber-400',
+        rose: 'bg-rose-600 text-white border-rose-500',
+        slate: 'bg-slate-800 text-white border-slate-700'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-sm font-semibold pop-in ${colors[color] || colors.emerald}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 250);
+      }, 2800);
+    }
+
+    function openModal(htmlContent) {
+      const overlay = document.getElementById('modal-overlay');
+      const box = document.getElementById('modal-box');
+      if (!overlay || !box) return;
+      box.innerHTML = htmlContent;
+      overlay.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modal-overlay');
+      if (overlay) overlay.classList.add('hidden');
+    }
+
+    // Tutup modal saat klik backdrop
+    document.getElementById('modal-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-overlay') closeModal();
+    });
+
+    function navigate(view, moduleId = null) {
+      // Validasi alur bertahap antar-modul
+      if (view === 'module-detail' && moduleId !== null && !isModuleUnlocked(moduleId)) {
+        SoundFX.play('wrong');
+        showToast(`🔒 Tuntaskan MODUL ${moduleId - 1} terlebih dahulu untuk membuka MODUL ${moduleId}!`, 'amber');
+        return;
+      }
+
+      SoundFX.play('click');
+      // Hentikan timer flash game jika pindah halaman
+      if (flashTimerInterval) {
+        clearInterval(flashTimerInterval);
+        flashTimerInterval = null;
+      }
+
+      currentView = view;
+      if (moduleId !== null) {
+        activeModuleId = moduleId;
+        activeModuleTab = 'materi';
+      }
+      updateNavHighlight();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavHighlight() {
+      const navTarget = currentView === 'module-detail' ? 'modules' : currentView;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === navTarget;
+        btn.className = `nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all ${
+          active
+            ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-sm'
+            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+        }`;
+      });
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === navTarget;
+        btn.className = `nav-btn-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold ${
+          active
+            ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+        }`;
+      });
+    }
+
+    /*************************************************************************
+     * 8. RENDERING VIEWS
+     *************************************************************************/
+    function renderApp() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      if (currentView === 'home') renderHome(root);
+      else if (currentView === 'modules') renderModulesList(root);
+      else if (currentView === 'module-detail') renderModuleDetail(root);
+      else if (currentView === 'simulation') renderSimulation(root);
+      else if (currentView === 'games') renderGamesHub(root);
+      else if (currentView === 'glossary') renderGlossary(root);
+    }
+
+    /* -------------------- VIEW 1: BERANDA (HOME) -------------------- */
+    function renderHome(root) {
+      const lv = getLevelInfo(state.xp);
+      const completedCount = state.completedModules.length;
+      const progressPct = Math.round((completedCount / MODULES.length) * 100);
+      const badges = getBadges();
+      const earnedCount = badges.filter(b => b.earned).length;
+
+      root.innerHTML = `
+        <div class="space-y-8 fade-in">
+          <!-- Hero Section -->
+          <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-700 via-teal-700 to-slate-900 text-white p-6 sm:p-10 shadow-xl">
+            <div class="absolute -right-16 -top-16 w-64 h-64 bg-amber-400/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs sm:text-sm font-medium">
+                  <span>🏫</span> SMA Islam Terpadu Al Ishlah Gorontalo • Kelas XI / Fase F
+                </div>
+                <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+                  Belajar Pendidikan Pancasila Jadi <span class="text-amber-300">Seru & Bermakna</span>
+                </h1>
+                <p class="text-emerald-50/90 text-sm sm:text-base max-w-2xl leading-relaxed">
+                  Selamat datang, <strong>${escapeHtml(state.studentName)}</strong>! Jelajahi 9 modul interaktif mulai dari HAM, Demokrasi Pancasila, hingga Sistem Hukum & Peradilan. Kumpulkan XP, selesaikan simulasi sikap, dan raih semua lencana!
+                </p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                  <button onclick="navigate('modules')" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm sm:text-base shadow-lg transition-all flex items-center gap-2">
+                    <span>🚀</span> Mulai Belajar 9 Modul
+                  </button>
+                  <button onclick="navigate('simulation')" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-semibold text-sm sm:text-base backdrop-blur-sm transition-all flex items-center gap-2">
+                    <span>🧭</span> Coba Simulasi Sikap
+                  </button>
+                </div>
+              </div>
+
+              <!-- Student Gamification Card -->
+              <div class="lg:col-span-5">
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 space-y-4">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <div class="text-xs uppercase tracking-wider text-emerald-200 font-semibold">Status Pelajar</div>
+                      <div class="font-display text-xl font-bold">${escapeHtml(state.studentName)}</div>
+                      <div class="text-xs text-amber-300 font-semibold">Level ${lv.lv} • ${lv.title}</div>
+                    </div>
+                    <button onclick="openProfileModal()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition-colors">
+                      Ubah Profil
+                    </button>
+                  </div>
+
+                  <!-- XP Bar -->
+                  <div>
+                    <div class="flex justify-between text-xs font-medium mb-1.5">
+                      <span>${state.xp} XP terkumpul</span>
+                      <span>Target Lv.${lv.lv + 1}: ${lv.next} XP</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-900/40 rounded-full overflow-hidden">
+                      <div class="h-full bg-gradient-to-r from-amber-300 to-amber-500 rounded-full transition-all duration-500" style="width: ${lv.pct}%"></div>
+                    </div>
+                  </div>
+
+                  <!-- Quick Metrics -->
+                  <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+                    <div class="bg-slate-900/30 rounded-xl p-2.5">
+                      <div class="text-lg font-extrabold text-white">${completedCount}/9</div>
+                      <div class="text-[11px] text-emerald-100">Modul Tuntas</div>
+                    </div>
+                    <div class="bg-slate-900/30 rounded-xl p-2.5">
+                      <div class="text-lg font-extrabold text-amber-300">${earnedCount}/${badges.length}</div>
+                      <div class="text-[11px] text-emerald-100">Lencana</div>
+                    </div>
+                    <div class="bg-slate-900/30 rounded-xl p-2.5">
+                      <div class="text-lg font-extrabold text-emerald-300">${progressPct}%</div>
+                      <div class="text-[11px] text-emerald-100">Progres</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3 Unit Learning Roadmap -->
+          <section class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <h2 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">Peta Belajar Semester Ganjil</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Tiga tema utama yang terbagi dalam 9 modul sistematis sesuai kisi-kisi Kelas XI.</p>
+              </div>
+              <button onclick="navigate('modules')" class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">Lihat semua modul →</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              ${UNIT_META.map(unit => {
+                const unitMods = MODULES.filter(m => m.unit === unit.id);
+                const doneInUnit = unitMods.filter(m => state.completedModules.includes(m.id)).length;
+                return `
+                  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-2xl">${unit.icon}</span>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold ${doneInUnit === 3 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}">
+                          ${doneInUnit}/3 Selesai
+                        </span>
+                      </div>
+                      <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-1">${unit.title}</h3>
+                      <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">${unit.subtitle}</p>
+                      <div class="space-y-2 mb-4">
+                        ${unitMods.map(m => {
+                          const isDone = state.completedModules.includes(m.id);
+                          const unlocked = isModuleUnlocked(m.id);
+                          return `
+                            <button onclick="navigate('module-detail', ${m.id})" class="w-full text-left p-2.5 rounded-xl border transition-all flex items-center justify-between gap-2 ${
+                              unlocked
+                                ? 'border-slate-100 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/30'
+                                : 'border-slate-100 dark:border-slate-800/60 bg-slate-50/70 dark:bg-slate-800/30 opacity-65'
+                            }">
+                              <span class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 line-clamp-1">${m.icon} ${m.code}: ${m.title}</span>
+                              <span class="shrink-0 text-xs">${isDone ? '✅' : (unlocked ? '➡️' : '🔒')}</span>
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Interactive Feature Cards -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div onclick="navigate('simulation')" class="cursor-pointer group bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-950/40 dark:to-slate-900 border border-amber-200 dark:border-amber-800/60 rounded-2xl p-6 hover:shadow-md transition-all">
+              <div class="text-3xl mb-3">🧭</div>
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400">Simulasi "Bagaimana Sikapmu?"</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Hadapi 4 dilema nyata pelajar SMA. Pilihanmu membentuk skor Keadilan, Musyawarah, & Integritas.</p>
+              <div class="mt-4 text-xs font-bold text-amber-700 dark:text-amber-400">Mulai Simulasi (${state.completedSimulations.length}/4 selesai) →</div>
+            </div>
+
+            <div onclick="navigate('games')" class="cursor-pointer group bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-indigo-950/40 dark:to-slate-900 border border-indigo-200 dark:border-indigo-800/60 rounded-2xl p-6 hover:shadow-md transition-all">
+              <div class="text-3xl mb-3">🎮</div>
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-indigo-700 dark:group-hover:text-indigo-400">Arena Game Edukatif</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Asah ketangkasan lewat game Detektif Klasifikasi & Tantangan Kilat 60 Detik lintas 9 modul!</p>
+              <div class="mt-4 text-xs font-bold text-indigo-700 dark:text-indigo-400">Main Sekarang →</div>
+            </div>
+
+            <div onclick="navigate('glossary')" class="cursor-pointer group bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-950/40 dark:to-slate-900 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl p-6 hover:shadow-md transition-all sm:col-span-2 lg:col-span-1">
+              <div class="text-3xl mb-3">📖</div>
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400">Glosarium Pintar</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Kamus cepat istilah penting seperti Non-Derogable Rights, Syura, Huyula, hingga Yurisprudensi.</p>
+              <div class="mt-4 text-xs font-bold text-emerald-700 dark:text-emerald-400">Buka Glosarium →</div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /* -------------------- VIEW 2: DAFTAR 9 MODUL -------------------- */
+    function renderModulesList(root) {
+      root.innerHTML = `
+        <div class="space-y-8 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">9 Modul Pembelajaran Interaktif</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Pelajari modul secara berurutan dari Modul 1 hingga Modul 9. Tuntaskan modul sebelumnya untuk membuka modul berikutnya.</p>
+            </div>
+            <div class="px-4 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-sm font-bold text-emerald-700 dark:text-emerald-300">
+              Progres: ${state.completedModules.length} / 9 Modul Tuntas
+            </div>
+          </div>
+
+          ${UNIT_META.map(unit => {
+            const unitMods = MODULES.filter(m => m.unit === unit.id);
+            return `
+              <section class="space-y-4">
+                <div class="flex items-center gap-3 pb-2 border-b border-slate-200 dark:border-slate-800">
+                  <span class="text-2xl">${unit.icon}</span>
+                  <div>
+                    <h2 class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">${unit.title}</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">${unit.subtitle}</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  ${unitMods.map(m => {
+                    const isDone = state.completedModules.includes(m.id);
+                    const unlocked = isModuleUnlocked(m.id);
+                    const actDone = state.completedActivities.includes(m.id);
+                    const bestQuiz = state.completedQuizzes[m.id];
+                    return `
+                      <div class="bg-white dark:bg-slate-900 border ${isDone ? 'border-emerald-300 dark:border-emerald-700' : 'border-slate-200 dark:border-slate-800'} rounded-2xl p-5 shadow-sm ${unlocked ? 'hover:shadow-md' : 'opacity-75'} transition-all flex flex-col justify-between">
+                        <div>
+                          <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300">${m.code}</span>
+                            ${isDone
+                              ? '<span class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 text-xs font-bold">✓ Tuntas</span>'
+                              : (!unlocked
+                                  ? '<span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs font-bold">🔒 Terkunci</span>'
+                                  : `<span class="text-xs text-slate-400">⏱ ${m.duration}</span>`
+                                )
+                            }
+                          </div>
+                          <div class="text-2xl mb-2">${unlocked ? m.icon : '🔒'}</div>
+                          <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug mb-2">${m.title}</h3>
+                          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">${m.shortDesc}</p>
+                        </div>
+
+                        <div class="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+                          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                            <span>Aktivitas: ${actDone ? '<strong class="text-emerald-600 dark:text-emerald-400">Selesai</strong>' : 'Belum'}</span>
+                            <span>Kuis: ${bestQuiz !== undefined ? `<strong class="text-emerald-600 dark:text-emerald-400">${bestQuiz}/3</strong>` : 'Belum'}</span>
+                          </div>
+                          <button onclick="navigate('module-detail', ${m.id})" class="w-full py-2.5 px-4 rounded-xl font-semibold text-sm transition-colors ${
+                            unlocked
+                              ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                              : 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-not-allowed'
+                          }">
+                            ${isDone ? 'Pelajari Ulang' : (unlocked ? 'Buka Modul' : `🔒 Tuntaskan MODUL ${m.id - 1} Dulu`)}
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </section>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    /* -------------------- VIEW 3: DETAIL MODUL (4 TAB INTERAKTIF BERTAHAP) -------------------- */
+    function setModuleTab(tab) {
+      if (!isTabUnlocked(activeModuleId, tab)) {
+        SoundFX.play('wrong');
+        const msgMap = {
+          kasus: '🔒 Baca Peta Materi dan klik "Lanjut ke Studi Kasus" terlebih dahulu!',
+          aktivitas: '🔒 Buka Analisis pada Studi Kasus terlebih dahulu untuk membuka Aktivitas!',
+          kuis: '🔒 Selesaikan Aktivitas Interaktif dengan benar terlebih dahulu untuk membuka Latihan Soal!'
+        };
+        showToast(msgMap[tab] || '🔒 Selesaikan tahap sebelumnya terlebih dahulu!', 'amber');
+        return;
+      }
+      SoundFX.play('click');
+      activeModuleTab = tab;
+      renderModuleDetail(document.getElementById('app-root'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderModuleDetail(root) {
+      const mod = MODULES.find(m => m.id === activeModuleId) || MODULES[0];
+      const isDone = state.completedModules.includes(mod.id);
+      const prevMod = MODULES.find(m => m.id === mod.id - 1);
+      const nextMod = MODULES.find(m => m.id === mod.id + 1);
+      const nextUnlocked = nextMod ? isModuleUnlocked(nextMod.id) : false;
+
+      const prog = (state.moduleProgress && state.moduleProgress[mod.id]) || {};
+      const stepDone = {
+        materi: !!prog.materi || isDone,
+        kasus: !!prog.kasus || isDone,
+        aktivitas: state.completedActivities.includes(mod.id) || isDone,
+        kuis: isDone
+      };
+
+      root.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <!-- Breadcrumb & Back -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigate('modules')" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400">
+              ← Kembali ke Daftar 9 Modul
+            </button>
+            <div class="flex items-center gap-2">
+              ${prevMod ? `<button onclick="navigate('module-detail', ${prevMod.id})" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700">← ${prevMod.code}</button>` : ''}
+              ${nextMod ? `<button onclick="navigate('module-detail', ${nextMod.id})" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${nextUnlocked ? 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-200 dark:hover:bg-emerald-800' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}">${nextUnlocked ? '' : '🔒 '}${nextMod.code} →</button>` : ''}
+            </div>
+          </div>
+
+          <!-- Module Header -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="flex items-start gap-4">
+                <div class="w-14 h-14 shrink-0 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-3xl">
+                  ${mod.icon}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold">${mod.code}</span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">⏱ Estimasi ${mod.duration}</span>
+                    ${isDone ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-xs font-bold">★ Modul Tuntas</span>' : ''}
+                  </div>
+                  <h1 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">${mod.title}</h1>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sequential Step Hint -->
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 mb-2.5">
+                📌 Ikuti alur belajar secara berurutan dari Tahap 1 hingga Tahap 4:
+              </div>
+
+              <!-- 4 Interactive Gated Tabs -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                ${[
+                  { id: 'materi', step: '1', label: 'Peta Materi' },
+                  { id: 'kasus', step: '2', label: 'Studi Kasus' },
+                  { id: 'aktivitas', step: '3', label: 'Aktivitas (+30 XP)' },
+                  { id: 'kuis', step: '4', label: 'Latihan Soal' }
+                ].map(t => {
+                  const unlocked = isTabUnlocked(mod.id, t.id);
+                  const done = stepDone[t.id];
+                  const active = activeModuleTab === t.id;
+                  const icon = done ? '✅' : (unlocked ? `${t.step}.` : '🔒');
+                  return `
+                    <button onclick="setModuleTab('${t.id}')" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 ${
+                      active
+                        ? 'bg-emerald-600 text-white shadow-sm'
+                        : unlocked
+                          ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
+                          : 'bg-slate-100/70 dark:bg-slate-800/40 text-slate-400 dark:text-slate-500 cursor-not-allowed'
+                    }">
+                      <span>${icon}</span>
+                      <span>${t.label}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Content Area -->
+          <div id="module-tab-content" class="fade-in"></div>
+        </div>
+      `;
+
+      const tabRoot = document.getElementById('module-tab-content');
+      if (activeModuleTab === 'materi') renderTabMateri(tabRoot, mod);
+      else if (activeModuleTab === 'kasus') renderTabKasus(tabRoot, mod);
+      else if (activeModuleTab === 'aktivitas') renderTabAktivitas(tabRoot, mod);
+      else if (activeModuleTab === 'kuis') renderTabKuis(tabRoot, mod);
+    }
+
+    function renderTabMateri(container, mod) {
+      container.innerHTML = `
+        <div class="space-y-6">
+          <!-- Tujuan Pembelajaran -->
+          <div class="bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 rounded-2xl p-5">
+            <h2 class="font-display font-bold text-sm uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-2">🎯 Tujuan Pembelajaran</h2>
+            <ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-200">
+              ${mod.objectives.map(o => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">•</span><span>${o}</span></li>`).join('')}
+            </ul>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+            <span class="text-xs text-slate-500 dark:text-slate-400">Sudah memahami seluruh materi di atas? Klik tombol di samping untuk membuka Tahap 2.</span>
+            <button onclick="markStepDone(${mod.id}, 'materi', 'kasus')" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm shrink-0">
+              ✓ Selesai Membaca & Lanjut ke Studi Kasus →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function revealCaseAnalysis(modId) {
+      const box = document.getElementById('case-analysis-box');
+      const btn = document.getElementById('reveal-analysis-btn');
+      const nextBtn = document.getElementById('case-next-btn');
+      if (box) box.classList.remove('hidden');
+      if (btn) btn.classList.add('hidden');
+      markStepDone(modId, 'kasus');
+      if (nextBtn) {
+        nextBtn.className = 'px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors';
+        nextBtn.textContent = 'Lanjut ke Aktivitas Interaktif →';
+      }
+      // Perbarui status tab di header agar gembok langsung terbuka
+      const mod = MODULES.find(m => m.id === modId);
+      if (mod) {
+        // Re-render header tab status secara ringan dengan membuka tab kasus tetap aktif
+        renderModuleDetail(document.getElementById('app-root'));
+      }
+    }
+
+    function renderTabKasus(container, mod) {
+      const kasusDone = isTabUnlocked(mod.id, 'aktivitas');
+
+      container.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-5">
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-2xl flex items-center justify-center">🔍</span>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Tahap 2 • Studi Kasus Kontekstual</div>
+              <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">${mod.caseStudy.title}</h2>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-amber-500 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+            "${mod.caseStudy.story}"
+          </div>
+
+          <div class="space-y-2">
+            <button id="reveal-analysis-btn" onclick="revealCaseAnalysis(${mod.id})" class="${kasusDone ? 'hidden' : ''} px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm transition-colors">
+              💡 Tampilkan Analisis Pendidikan Pancasila (Wajib Dibaca)
+            </button>
+
+            <div id="case-analysis-box" class="${kasusDone ? '' : 'hidden'} p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 pop-in">
+              <div class="font-bold text-sm text-emerald-800 dark:text-emerald-300 mb-1.5">Analisis & Hikmah:</div>
+              <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${mod.caseStudy.analysis}</p>
+            </div>
+          </div>
+
+          <div class="flex justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+            <button onclick="setModuleTab('materi')" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-sm">← Peta Materi</button>
+            <button id="case-next-btn" onclick="setModuleTab('aktivitas')" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-colors ${
+              kasusDone
+                ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                : 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+            }">
+              ${kasusDone ? 'Lanjut ke Aktivitas Interaktif →' : '🔒 Baca Analisis Dulu untuk Lanjut'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTabKasus(container, mod) {
+      container.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-5">
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-2xl flex items-center justify-center">🔍</span>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Studi Kasus Kontekstual</div>
+              <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white">${mod.caseStudy.title}</h2>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-amber-500 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+            "${mod.caseStudy.story}"
+          </div>
+
+          <div class="space-y-2">
+            <button id="reveal-analysis-btn" onclick="document.getElementById('case-analysis-box').classList.remove('hidden'); this.classList.add('hidden'); SoundFX.play('click');" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm transition-colors">
+              💡 Tampilkan Analisis Pendidikan Pancasila
+            </button>
+
+            <div id="case-analysis-box" class="hidden p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 pop-in">
+              <div class="font-bold text-sm text-emerald-800 dark:text-emerald-300 mb-1.5">Analisis & Hikmah:</div>
+              <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${mod.caseStudy.analysis}</p>
+            </div>
+          </div>
+
+          <div class="flex justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+            <button onclick="setModuleTab('materi')" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-sm">← Peta Materi</button>
+            <button onclick="setModuleTab('aktivitas')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Lanjut ke Aktivitas Interaktif →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- Aktivitas Interaktif (Match & Classify) --- */
+    let matchSelectedLeft = null;
+    let matchedPairs = [];
+
+    function renderTabAktivitas(container, mod) {
+      const act = mod.activity;
+      const alreadyDone = state.completedActivities.includes(mod.id);
+
+      if (act.type === 'match') {
+        matchSelectedLeft = null;
+        matchedPairs = [];
+        // Acak urutan sisi kanan
+        const shuffledRight = act.pairs.map((p, idx) => ({ text: p.right, idx })).sort(() => Math.random() - 0.5);
+
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white">🧩 Aktivitas Pasangkan Konsep</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400">${act.instruction}</p>
+              </div>
+              ${alreadyDone ? '<span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 text-xs font-bold">✓ Sudah Dikerjakan</span>' : ''}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-2.5" id="match-left-col">
+                <div class="text-xs font-bold uppercase text-slate-400">1. Pilih Konsep di Kiri</div>
+                ${act.pairs.map((p, idx) => `
+                  <button id="m-left-${idx}" onclick="selectMatchLeft(${idx})" class="w-full text-left p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-emerald-500 bg-slate-50 dark:bg-slate-800/70 font-semibold text-sm transition-all">
+                    ${p.left}
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="space-y-2.5" id="match-right-col">
+                <div class="text-xs font-bold uppercase text-slate-400">2. Klik Pasangan yang Tepat di Kanan</div>
+                ${shuffledRight.map((item, sIdx) => `
+                  <button id="m-right-${item.idx}" onclick="selectMatchRight(${item.idx}, ${mod.id}, ${act.pairs.length})" class="w-full text-left p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-amber-500 bg-white dark:bg-slate-900 text-sm transition-all">
+                    ${item.text}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div id="activity-feedback" class="hidden p-4 rounded-xl text-sm font-semibold"></div>
+
+            <div class="flex justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+              <button onclick="setModuleTab('kasus')" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-sm">← Studi Kasus</button>
+              <button id="act-next-btn" onclick="setModuleTab('kuis')" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-colors ${
+                alreadyDone
+                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                  : 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+              }">
+                ${alreadyDone ? 'Lanjut ke Latihan Soal →' : '🔒 Selesaikan Aktivitas Dulu'}
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (act.type === 'classify') {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white">🧩 Aktivitas Klasifikasi Cepat</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400">${act.instruction}</p>
+              </div>
+              ${alreadyDone ? '<span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 text-xs font-bold">✓ Sudah Dikerjakan</span>' : ''}
+            </div>
+
+            <div class="space-y-3" id="classify-list">
+              ${act.items.map((item, idx) => `
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <p class="text-sm font-medium text-slate-800 dark:text-slate-100">${idx + 1}. ${item.text}</p>
+                  <div class="flex gap-2 shrink-0">
+                    ${act.categories.map((cat, cIdx) => `
+                      <button id="cls-${idx}-${cIdx}" onclick="answerClassify(${mod.id}, ${idx}, ${cIdx})" class="px-3 py-2 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 hover:border-emerald-500 transition-all">
+                        ${cat}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div id="classify-status" class="hidden p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-sm font-bold"></div>
+
+            <div class="flex justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+              <button onclick="setModuleTab('kasus')" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-sm">← Studi Kasus</button>
+              <button id="act-next-btn" onclick="setModuleTab('kuis')" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-colors ${
+                alreadyDone
+                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                  : 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+              }">
+                ${alreadyDone ? 'Lanjut ke Latihan Soal →' : '🔒 Selesaikan Aktivitas Dulu'}
+              </button>
+            </div>
+          </div>
+        `;
+        window.classifyAnswers = {};
+      }
+    }
+
+    function selectMatchLeft(idx) {
+      if (matchedPairs.includes(idx)) return;
+      SoundFX.play('click');
+      matchSelectedLeft = idx;
+      document.querySelectorAll('[id^="m-left-"]').forEach(el => {
+        if (!el.disabled) el.classList.remove('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/50');
+      });
+      const el = document.getElementById(`m-left-${idx}`);
+      if (el) el.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/50');
+    }
+
+    function selectMatchRight(rightIdx, modId, totalPairs) {
+      if (matchSelectedLeft === null) {
+        showToast('Pilih dulu kotak di sisi kiri!', 'amber');
+        return;
+      }
+      if (matchedPairs.includes(rightIdx)) return;
+
+      const leftEl = document.getElementById(`m-left-${matchSelectedLeft}`);
+      const rightEl = document.getElementById(`m-right-${rightIdx}`);
+
+      if (matchSelectedLeft === rightIdx) {
+        SoundFX.play('correct');
+        matchedPairs.push(rightIdx);
+        [leftEl, rightEl].forEach(el => {
+          el.disabled = true;
+          el.className = 'w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-100/80 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-200 font-semibold text-sm opacity-90';
+        });
+        matchSelectedLeft = null;
+
+        if (matchedPairs.length === totalPairs) {
+          const fb = document.getElementById('activity-feedback');
+          if (fb) {
+            fb.className = 'p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-sm font-bold pop-in';
+            fb.textContent = '🎉 Hebat! Semua pasangan konsep berhasil kamu cocokan dengan tepat! Latihan Soal kini terbuka.';
+          }
+          const nextBtn = document.getElementById('act-next-btn');
+          if (nextBtn) {
+            nextBtn.className = 'px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors';
+            nextBtn.textContent = 'Lanjut ke Latihan Soal →';
+          }
+          if (!state.completedActivities.includes(modId)) {
+            state.completedActivities.push(modId);
+            addXP(30, 'Aktivitas Modul Selesai');
+          }
+        }
+      } else {
+        SoundFX.play('wrong');
+        rightEl.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/40');
+        setTimeout(() => {
+          rightEl.classList.remove('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/40');
+        }, 450);
+        showToast('Belum cocok, coba perhatikan lagi konsepnya!', 'rose');
+      }
+    }
+
+    function answerClassify(modId, itemIdx, chosenCatIdx) {
+      const mod = MODULES.find(m => m.id === modId);
+      const item = mod.activity.items[itemIdx];
+      const isCorrect = item.answer === chosenCatIdx;
+
+      if (isCorrect) {
+        SoundFX.play('correct');
+        window.classifyAnswers[itemIdx] = true;
+        mod.activity.categories.forEach((_, cIdx) => {
+          const btn = document.getElementById(`cls-${itemIdx}-${cIdx}`);
+          if (!btn) return;
+          btn.disabled = true;
+          if (cIdx === chosenCatIdx) {
+            btn.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white border border-emerald-600';
+          } else {
+            btn.className = 'px-3 py-2 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-400 border border-transparent opacity-50';
+          }
+        });
+
+        const totalCorrect = Object.keys(window.classifyAnswers).length;
+        if (totalCorrect === mod.activity.items.length) {
+          const st = document.getElementById('classify-status');
+          if (st) {
+            st.classList.remove('hidden');
+            st.textContent = '🎉 Sempurna! Semua pernyataan berhasil kamu klasifikasikan dengan tepat! Latihan Soal kini terbuka.';
+          }
+          const nextBtn = document.getElementById('act-next-btn');
+          if (nextBtn) {
+            nextBtn.className = 'px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors';
+            nextBtn.textContent = 'Lanjut ke Latihan Soal →';
+          }
+          if (!state.completedActivities.includes(modId)) {
+            state.completedActivities.push(modId);
+            addXP(30, 'Aktivitas Klasifikasi Selesai');
+          }
+        }
+      } else {
+        SoundFX.play('wrong');
+        const btn = document.getElementById(`cls-${itemIdx}-${chosenCatIdx}`);
+        if (btn) {
+          btn.classList.add('border-rose-500', 'text-rose-600');
+          setTimeout(() => btn.classList.remove('border-rose-500', 'text-rose-600'), 450);
+        }
+        showToast('Kurang tepat, coba kategori satunya!', 'rose');
+      }
+    }
+
+    /* --- Latihan Pemahaman (Kuis Baru 3 Soal per Modul) --- */
+    let moduleQuizState = { answers: {}, submitted: false };
+
+    function renderTabKuis(container, mod) {
+      moduleQuizState = { answers: {}, submitted: false };
+      const best = state.completedQuizzes[mod.id];
+
+      container.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white">✅ Latihan Pemahaman ${mod.code}</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Jawab 3 soal baru berikut untuk menuntaskan modul dan meraih +50 XP.</p>
+            </div>
+            ${best !== undefined ? `<span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Skor Terbaik: ${best}/3</span>` : ''}
+          </div>
+
+          <div class="space-y-5" id="mod-quiz-list">
+            ${mod.quiz.map((q, qIdx) => `
+              <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-3">
+                <div class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">${qIdx + 1}. ${q.q}</div>
+                <div class="space-y-2">
+                  ${q.options.map((opt, oIdx) => `
+                    <button id="q-${qIdx}-o-${oIdx}" onclick="selectQuizOption(${qIdx}, ${oIdx})" class="w-full text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-400 text-sm transition-all flex items-start gap-2.5">
+                      <span class="font-bold text-slate-400">${String.fromCharCode(65 + oIdx)}.</span>
+                      <span>${opt}</span>
+                    </button>
+                  `).join('')}
+                </div>
+                <div id="q-exp-${qIdx}" class="hidden p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div id="mod-quiz-result" class="hidden p-5 rounded-2xl text-center space-y-2"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button onclick="setModuleTab('aktivitas')" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-sm">← Aktivitas</button>
+            <button id="submit-quiz-btn" onclick="submitModuleQuiz(${mod.id})" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm">
+              Periksa Jawaban Saya
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectQuizOption(qIdx, oIdx) {
+      if (moduleQuizState.submitted) return;
+      SoundFX.play('click');
+      moduleQuizState.answers[qIdx] = oIdx;
+
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById(`q-${qIdx}-o-${i}`);
+        if (!el) continue;
+        if (i === oIdx) {
+          el.className = 'w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-100 font-semibold text-sm transition-all flex items-start gap-2.5';
+        } else {
+          el.className = 'w-full text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-400 text-sm transition-all flex items-start gap-2.5';
+        }
+      }
+    }
+
+    function submitModuleQuiz(modId) {
+      const mod = MODULES.find(m => m.id === modId);
+      if (Object.keys(moduleQuizState.answers).length < mod.quiz.length) {
+        showToast('Jawab semua 3 soal terlebih dahulu ya!', 'amber');
+        return;
+      }
+
+      moduleQuizState.submitted = true;
+      let correct = 0;
+
+      mod.quiz.forEach((q, qIdx) => {
+        const chosen = moduleQuizState.answers[qIdx];
+        const isRight = chosen === q.answer;
+        if (isRight) correct++;
+
+        // Highlight options
+        q.options.forEach((_, oIdx) => {
+          const el = document.getElementById(`q-${qIdx}-o-${oIdx}`);
+          if (!el) return;
+          el.disabled = true;
+          if (oIdx === q.answer) {
+            el.className = 'w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-100/80 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-100 font-bold text-sm flex items-start gap-2.5';
+          } else if (oIdx === chosen && !isRight) {
+            el.className = 'w-full text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-100/80 dark:bg-rose-900/40 text-rose-900 dark:text-rose-100 font-semibold text-sm flex items-start gap-2.5';
+          }
+        });
+
+        const exp = document.getElementById(`q-exp-${qIdx}`);
+        if (exp) {
+          exp.classList.remove('hidden');
+          exp.className = `p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed ${
+            isRight
+              ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800'
+              : 'bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-800'
+          }`;
+          exp.innerHTML = `<strong>${isRight ? '✓ Benar!' : '✗ Belum Tepat.'}</strong> ${q.explanation}`;
+        }
+      });
+
+      const prevBest = state.completedQuizzes[modId] || 0;
+      if (correct > prevBest) state.completedQuizzes[modId] = correct;
+
+      const passed = correct >= 2;
+      const firstTimeComplete = passed && !state.completedModules.includes(modId);
+      if (firstTimeComplete) {
+        state.completedModules.push(modId);
+        addXP(50, `${mod.code} Tuntas!`);
+      } else {
+        saveState();
+      }
+
+      SoundFX.play(passed ? 'correct' : 'wrong');
+
+      const resBox = document.getElementById('mod-quiz-result');
+      const submitBtn = document.getElementById('submit-quiz-btn');
+      if (submitBtn) submitBtn.classList.add('hidden');
+
+      const nextMod = MODULES.find(m => m.id === modId + 1);
+      if (resBox) {
+        resBox.classList.remove('hidden');
+        resBox.className = `p-5 rounded-2xl text-center space-y-3 pop-in ${
+          passed
+            ? 'bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800'
+            : 'bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800'
+        }`;
+        resBox.innerHTML = `
+          <div class="text-3xl">${passed ? '🎉' : '💪'}</div>
+          <div class="font-display font-extrabold text-xl text-slate-900 dark:text-white">Skor Kamu: ${correct} / ${mod.quiz.length}</div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">
+            ${passed
+              ? `Mantap! Kamu telah menuntaskan modul ini.${nextMod ? ` ${nextMod.code} kini sudah terbuka!` : ''}`
+              : 'Skor minimal tuntas adalah 2/3. Baca pembahasan di atas lalu coba lagi ya!'}
+          </p>
+          <div class="flex flex-wrap justify-center gap-2 pt-2">
+            <button onclick="setModuleTab('kuis')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm">Coba Lagi</button>
+            ${passed && nextMod ? `<button onclick="navigate('module-detail', ${nextMod.id})" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Lanjut ke ${nextMod.code} →</button>` : ''}
+            ${passed && !nextMod ? `<button onclick="navigate('simulation')" class="px-5 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">Lanjut ke Simulasi Sikap →</button>` : ''}
+          </div>
+        `;
+      }
+    }
+
+    /* -------------------- VIEW 4: SIMULASI KEPUTUSAN -------------------- */
+    let simIndex = 0;
+    let simMeters = { keadilan: 50, musyawarah: 50, integritas: 50 };
+    let simChosen = null;
+
+    function renderSimulation(root) {
+      const sim = SIMULATIONS[simIndex];
+      root.innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-6 fade-in">
+          <div class="text-center space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-xs font-bold">🧭 Simulasi Interaktif Berbasis Karakter</span>
+            <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Bagaimana Sikapmu?</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Ambil keputusan terbaik pada 4 skenario nyata pelajar SMA IT Al Ishlah dan lihat dampaknya pada nilai Pancasila.</p>
+          </div>
+
+          <!-- Character Meters -->
+          <div class="grid grid-cols-3 gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+            ${[
+              { key: 'keadilan', label: '⚖️ Keadilan', color: 'bg-emerald-500' },
+              { key: 'musyawarah', label: '🤝 Musyawarah', color: 'bg-amber-500' },
+              { key: 'integritas', label: '🛡️ Integritas', color: 'bg-indigo-500' }
+            ].map(m => {
+              const val = Math.max(0, Math.min(100, simMeters[m.key]));
+              return `
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span>${m.label}</span>
+                    <span>${val}%</span>
+                  </div>
+                  <div class="h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full ${m.color} rounded-full transition-all duration-500" style="width: ${val}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Scenario Navigation Pills -->
+          <div class="flex flex-wrap justify-center gap-2">
+            ${SIMULATIONS.map((s, idx) => {
+              const done = state.completedSimulations.includes(s.id);
+              return `
+                <button onclick="selectSim(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+                  idx === simIndex
+                    ? 'bg-emerald-600 text-white shadow-sm'
+                    : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                }">
+                  Kasus ${idx + 1} ${done ? '✓' : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Scenario Card -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+            <div>
+              <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider mb-1">${sim.badge}</div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">${sim.title}</h2>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+              ${sim.scenario}
+            </div>
+
+            <div class="space-y-3">
+              <div class="text-xs font-bold uppercase text-slate-400">Pilih Tindakanmu:</div>
+              ${sim.choices.map((c, cIdx) => `
+                <button onclick="chooseSimOption(${cIdx})" ${simChosen !== null ? 'disabled' : ''} class="w-full text-left p-4 rounded-xl border-2 transition-all text-sm leading-relaxed ${
+                  simChosen === cIdx
+                    ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 font-semibold'
+                    : 'border-slate-200 dark:border-slate-700 hover:border-emerald-400 bg-white dark:bg-slate-900'
+                }">
+                  <span class="font-bold text-emerald-600 dark:text-emerald-400 mr-2">${String.fromCharCode(65 + cIdx)}.</span>${c.text}
+                </button>
+              `).join('')}
+            </div>
+
+            ${simChosen !== null ? (() => {
+              const ch = sim.choices[simChosen];
+              const isBest = ch.rating === 'Sangat Tepat';
+              return `
+                <div class="p-5 rounded-2xl border pop-in ${isBest ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800' : 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800'} space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm ${isBest ? 'text-emerald-800 dark:text-emerald-300' : 'text-amber-800 dark:text-amber-300'}">Evaluasi Sikap: ${ch.rating}</span>
+                    <span class="text-xs font-semibold text-slate-500">
+                      Keadilan ${ch.impact.keadilan >= 0 ? '+' : ''}${ch.impact.keadilan} • Musyawarah ${ch.impact.musyawarah >= 0 ? '+' : ''}${ch.impact.musyawarah} • Integritas ${ch.impact.integritas >= 0 ? '+' : ''}${ch.impact.integritas}
+                    </span>
+                  </div>
+                  <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${ch.feedback}</p>
+                  <div class="flex justify-end gap-2 pt-2">
+                    <button onclick="simChosen = null; renderSimulation(document.getElementById('app-root'))" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Ulangi Kasus Ini</button>
+                    ${simIndex < SIMULATIONS.length - 1
+                      ? `<button onclick="selectSim(${simIndex + 1})" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Kasus Berikutnya →</button>`
+                      : `<button onclick="navigate('games')" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Lanjut ke Arena Game →</button>`
+                    }
+                  </div>
+                </div>
+              `;
+            })() : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectSim(idx) {
+      SoundFX.play('click');
+      simIndex = idx;
+      simChosen = null;
+      renderSimulation(document.getElementById('app-root'));
+    }
+
+    function chooseSimOption(cIdx) {
+      const sim = SIMULATIONS[simIndex];
+      const ch = sim.choices[cIdx];
+      simChosen = cIdx;
+
+      simMeters.keadilan = Math.max(0, Math.min(100, simMeters.keadilan + ch.impact.keadilan));
+      simMeters.musyawarah = Math.max(0, Math.min(100, simMeters.musyawarah + ch.impact.musyawarah));
+      simMeters.integritas = Math.max(0, Math.min(100, simMeters.integritas + ch.impact.integritas));
+
+      SoundFX.play(ch.rating === 'Sangat Tepat' ? 'correct' : 'click');
+
+      if (!state.completedSimulations.includes(sim.id)) {
+        state.completedSimulations.push(sim.id);
+        addXP(40, `Simulasi Kasus ${sim.id} Selesai`);
+      }
+      renderSimulation(document.getElementById('app-root'));
+    }
+
+    /* -------------------- VIEW 5: ARENA GAME EDUKATIF -------------------- */
+    let activeGame = null; // null | 'detective' | 'flash'
+    let detectiveState = { items: [], idx: 0, score: 0, combo: 0 };
+    let flashState = { questions: [], idx: 0, score: 0, timeLeft: 60, active: false };
+    let flashTimerInterval = null;
+
+    function renderGamesHub(root) {
+      if (activeGame === 'detective') {
+        renderDetectiveGame(root);
+        return;
+      }
+      if (activeGame === 'flash') {
+        renderFlashGame(root);
+        return;
+      }
+
+      root.innerHTML = `
+        <div class="space-y-8 fade-in">
+          <div class="text-center max-w-2xl mx-auto space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 text-xs font-bold">🎮 Gamifikasi Pendidikan Pancasila</span>
+            <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Arena Permainan Edukatif</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Uji pemahamanmu lintas 9 modul lewat permainan cepat yang seru dan menantang!</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <!-- Game 1 Card -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center text-3xl">🕵️</div>
+                <h2 class="font-display text-xl font-extrabold text-slate-900 dark:text-white">Detektif Klasifikasi</h2>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Kelompokkan 10 kartu konsep & kasus ke dalam 3 pilar utama: <strong>HAM</strong>, <strong>Demokrasi</strong>, atau <strong>Hukum</strong>. Bangun combo jawaban benar untuk skor maksimal!
+                </p>
+                <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Rekor Terbaikmu: ${state.bestDetectiveScore} Poin</div>
+              </div>
+              <button onclick="startDetectiveGame()" class="mt-6 w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold shadow-md transition-all">
+                Mainkan Detektif Klasifikasi
+              </button>
+            </div>
+
+            <!-- Game 2 Card -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="w-14 h-14 rounded-2xl bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center text-3xl">⚡</div>
+                <h2 class="font-display text-xl font-extrabold text-slate-900 dark:text-white">Tantangan Kilat 60 Detik</h2>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Jawab sebanyak mungkin pertanyaan kilat Pendidikan Pancasila Kelas XI dalam 60 detik! Cocok untuk pemanasan sebelum penilaian.
+                </p>
+                <div class="text-xs font-bold text-amber-600 dark:text-amber-400">Rekor Terbaikmu: ${state.bestFlashScore} Poin</div>
+              </div>
+              <button onclick="startFlashGame()" class="mt-6 w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold shadow-md transition-all">
+                Mulai Tantangan Kilat
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- GAME 1: DETEKTIF KLASIFIKASI --- */
+    function startDetectiveGame() {
+      SoundFX.play('click');
+      activeGame = 'detective';
+      detectiveState = {
+        items: [...DETECTIVE_ITEMS].sort(() => Math.random() - 0.5),
+        idx: 0,
+        score: 0,
+        combo: 0
+      };
+      renderDetectiveGame(document.getElementById('app-root'));
+    }
+
+    function renderDetectiveGame(root) {
+      const finished = detectiveState.idx >= detectiveState.items.length;
+
+      if (finished) {
+        if (detectiveState.score > state.bestDetectiveScore) {
+          state.bestDetectiveScore = detectiveState.score;
+          saveState();
+        }
+        root.innerHTML = `
+          <div class="max-w-xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center space-y-5 shadow-lg pop-in">
+            <div class="text-5xl">🏆</div>
+            <h2 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">Misi Detektif Selesai!</h2>
+            <div class="text-4xl font-extrabold text-emerald-600 dark:text-emerald-400">${detectiveState.score} Poin</div>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Keren! Kamu berhasil memilah konsep HAM, Demokrasi Pancasila, dan Sistem Hukum dengan sigap.</p>
+            <div class="flex justify-center gap-3 pt-2">
+              <button onclick="activeGame = null; renderGamesHub(document.getElementById('app-root'))" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">Kembali ke Arena</button>
+              <button onclick="startDetectiveGame()" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Main Lagi</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const item = detectiveState.items[detectiveState.idx];
+      root.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-6 fade-in">
+          <div class="flex items-center justify-between">
+            <button onclick="activeGame = null; renderGamesHub(document.getElementById('app-root'))" class="text-sm font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white">← Keluar Game</button>
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-xs font-bold">🔥 Combo x${detectiveState.combo}</span>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Skor: ${detectiveState.score}</span>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center shadow-md space-y-6">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Kartu ${detectiveState.idx + 1} dari ${detectiveState.items.length}</div>
+            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border-2 border-dashed border-slate-300 dark:border-slate-700">
+              <div class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">${item.text}</div>
+            </div>
+            <div class="text-xs text-slate-500">Termasuk ke dalam pilar materi manakah kartu di atas?</div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button onclick="answerDetective('HAM')" class="p-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-md transition-transform active:scale-95">
+                🕊️ Pilar HAM
+              </button>
+              <button onclick="answerDetective('Demokrasi')" class="p-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold shadow-md transition-transform active:scale-95">
+                🏛️ Demokrasi
+              </button>
+              <button onclick="answerDetective('Hukum')" class="p-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold shadow-md transition-transform active:scale-95">
+                ⚖️ Sistem Hukum
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerDetective(chosenCat) {
+      const item = detectiveState.items[detectiveState.idx];
+      if (item.cat === chosenCat) {
+        SoundFX.play('correct');
+        detectiveState.combo++;
+        detectiveState.score += 10 + (detectiveState.combo > 1 ? 2 : 0);
+        showToast(`Benar! ${item.hint}`, 'emerald');
+      } else {
+        SoundFX.play('wrong');
+        detectiveState.combo = 0;
+        showToast(`Kurang tepat! Itu masuk pilar ${item.cat}`, 'rose');
+      }
+      detectiveState.idx++;
+      if (detectiveState.idx >= detectiveState.items.length && detectiveState.score >= 60) {
+        addXP(25, 'Menyelesaikan Detektif Klasifikasi');
+      }
+      renderDetectiveGame(document.getElementById('app-root'));
+    }
+
+    /* --- GAME 2: TANTANGAN KILAT 60 DETIK --- */
+    function startFlashGame() {
+      SoundFX.play('click');
+      activeGame = 'flash';
+      flashState = {
+        questions: [...FLASH_QUESTIONS].sort(() => Math.random() - 0.5),
+        idx: 0,
+        score: 0,
+        timeLeft: 60,
+        active: true
+      };
+      if (flashTimerInterval) clearInterval(flashTimerInterval);
+      flashTimerInterval = setInterval(() => {
+        if (!flashState.active) return;
+        flashState.timeLeft--;
+        const timerEl = document.getElementById('flash-timer');
+        if (timerEl) timerEl.textContent = `${flashState.timeLeft} dtk`;
+        if (flashState.timeLeft <= 0) {
+          endFlashGame();
+        }
+      }, 1000);
+      renderFlashGame(document.getElementById('app-root'));
+    }
+
+    function endFlashGame() {
+      flashState.active = false;
+      if (flashTimerInterval) {
+        clearInterval(flashTimerInterval);
+        flashTimerInterval = null;
+      }
+      if (flashState.score > state.bestFlashScore) {
+        state.bestFlashScore = flashState.score;
+        saveState();
+      }
+      if (flashState.score >= 50) {
+        addXP(30, 'Tantangan Kilat Selesai');
+      }
+      renderFlashGame(document.getElementById('app-root'));
+    }
+
+    function renderFlashGame(root) {
+      if (!flashState.active || flashState.idx >= flashState.questions.length) {
+        if (flashState.active) {
+          endFlashGame();
+          return;
+        }
+        root.innerHTML = `
+          <div class="max-w-xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center space-y-5 shadow-lg pop-in">
+            <div class="text-5xl">⚡</div>
+            <h2 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">Waktu Habis / Selesai!</h2>
+            <div class="text-4xl font-extrabold text-amber-500">${flashState.score} Poin</div>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Rekor terbaikmu saat ini: <strong>${state.bestFlashScore} Poin</strong>. Terus berlatih agar makin cepat dan tepat!</p>
+            <div class="flex justify-center gap-3 pt-2">
+              <button onclick="activeGame = null; renderGamesHub(document.getElementById('app-root'))" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">Kembali ke Arena</button>
+              <button onclick="startFlashGame()" class="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">Main Lagi</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = flashState.questions[flashState.idx];
+      root.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-6 fade-in">
+          <div class="flex items-center justify-between">
+            <button onclick="flashState.active=false; clearInterval(flashTimerInterval); activeGame=null; renderGamesHub(document.getElementById('app-root'))" class="text-sm font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white">← Keluar Game</button>
+            <div class="flex items-center gap-3">
+              <span id="flash-timer" class="px-3.5 py-1.5 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 text-xs font-extrabold">⏱ ${flashState.timeLeft} dtk</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold">Skor: ${flashState.score}</span>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-md space-y-5">
+            <div class="text-xs font-bold text-slate-400">Pertanyaan ${flashState.idx + 1} / ${flashState.questions.length}</div>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">${q.q}</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${q.opts.map((opt, oIdx) => `
+                <button onclick="answerFlash(${oIdx})" class="p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-amber-500 hover:bg-amber-50 dark:hover:bg-amber-950/30 text-left font-semibold text-sm transition-all active:scale-95">
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerFlash(oIdx) {
+      const q = flashState.questions[flashState.idx];
+      if (oIdx === q.ans) {
+        SoundFX.play('correct');
+        flashState.score += 10;
+      } else {
+        SoundFX.play('wrong');
+      }
+      flashState.idx++;
+      renderFlashGame(document.getElementById('app-root'));
+    }
+
+    /* -------------------- VIEW 6: GLOSARIUM PINTAR -------------------- */
+    function renderGlossary(root) {
+      root.innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-6 fade-in">
+          <div class="text-center space-y-2">
+            <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">📖 Glosarium Pendidikan Pancasila XI</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Cari istilah penting seputar HAM, Demokrasi Pancasila, dan Sistem Hukum secara instan.</p>
+          </div>
+
+          <div class="relative">
+            <input type="text" id="glossary-search" oninput="filterGlossary()" placeholder="Ketik istilah (misal: Syura, Genosida, PTUN, Huyula)..." class="w-full px-5 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm shadow-sm" />
+          </div>
+
+          <div id="glossary-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${renderGlossaryCards(GLOSSARY)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGlossaryCards(list) {
+      if (list.length === 0) {
+        return `<div class="col-span-full text-center py-10 text-slate-400 text-sm">Istilah tidak ditemukan. Coba kata kunci lain.</div>`;
+      }
+      return list.map(g => `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-base text-emerald-700 dark:text-emerald-400">${g.term}</h3>
+            <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-bold text-slate-500">${g.cat}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${g.def}</p>
+        </div>
+      `).join('');
+    }
+
+    function filterGlossary() {
+      const q = (document.getElementById('glossary-search')?.value || '').toLowerCase();
+      const filtered = GLOSSARY.filter(g => g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q));
+      const grid = document.getElementById('glossary-grid');
+      if (grid) grid.innerHTML = renderGlossaryCards(filtered);
+    }
+
+    /*************************************************************************
+     * 9. PROFILE, BADGES & RESET MODALS (Tanpa alert/confirm bawaan browser)
+     *************************************************************************/
+    function openProfileModal() {
+      SoundFX.play('click');
+      const lv = getLevelInfo(state.xp);
+      const badges = getBadges();
+
+      openModal(`
+        <div class="space-y-5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-xl font-extrabold text-slate-900 dark:text-white">👤 Profil & Lencana Pelajar</h2>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+          </div>
+
+          <div class="space-y-3 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl">
+            <label class="block text-xs font-bold text-slate-500 uppercase">Nama Lengkap Siswa</label>
+            <div class="flex gap-2">
+              <input id="input-student-name" type="text" value="${escapeHtml(state.studentName)}" class="flex-1 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <button onclick="saveStudentName()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">Simpan</button>
+            </div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">
+              Level ${lv.lv} (<strong>${lv.title}</strong>) • Total <strong>${state.xp} XP</strong> • ${state.completedModules.length}/9 Modul Tuntas
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-display font-bold text-sm text-slate-700 dark:text-slate-200 mb-3">🏅 Koleksi Lencana Pencapaian</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${badges.map(b => `
+                <div class="p-3 rounded-xl border flex items-center gap-3 ${
+                  b.earned
+                    ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-700'
+                    : 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 opacity-55 grayscale'
+                }">
+                  <span class="text-2xl">${b.icon}</span>
+                  <div class="leading-tight">
+                    <div class="font-bold text-xs text-slate-900 dark:text-white">${b.name}</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">${b.desc}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm">Tutup</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveStudentName() {
+      const inp = document.getElementById('input-student-name');
+      const val = (inp?.value || '').trim();
+      if (!val) {
+        showToast('Nama tidak boleh kosong!', 'rose');
+        return;
+      }
+      state.studentName = val;
+      saveState();
+      closeModal();
+      showToast('Profil berhasil diperbarui!', 'emerald');
+      renderApp();
+    }
+
+    function openResetConfirmModal() {
+      SoundFX.play('click');
+      openModal(`
+        <div class="space-y-4 text-center">
+          <div class="text-4xl">🔄</div>
+          <h2 class="font-display text-xl font-extrabold text-slate-900 dark:text-white">Reset Semua Progres Belajar?</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Semua XP, lencana, dan status modul tuntas akan dikembalikan ke awal. Tindakan ini tidak dapat dibatalkan.</p>
+          <div class="flex justify-center gap-3 pt-2">
+            <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">Batal</button>
+            <button onclick="confirmResetProgress()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">Ya, Reset Progres</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function confirmResetProgress() {
+      state = { ...DEFAULT_STATE, darkMode: state.darkMode };
+      saveState();
+      closeModal();
+      showToast('Progres berhasil direset ke awal.', 'slate');
+      navigate('home');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /*************************************************************************
+     * 10. INITIALIZATION
+     *************************************************************************/
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateNavHighlight();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
